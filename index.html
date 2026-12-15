@@ -6,39 +6,41 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="カピバラゲームズ">
-<meta name="theme-color" content="#f5ebe0">
+<meta name="theme-color" id="metaThemeColor" content="#f5ebe0">
 <link rel="manifest" href="manifest.json">
-<title>Capybara Games - 10 Logic Puzzles</title>
+<title>Capybara Games - 10 Pure Logic Puzzles</title>
 <style>
 :root {
   --bg: #f5ebe0;
-  --surface: #ffffff;
+  --surface: #fffdf9;
   --surface-2: #ede0d4;
   --text: #3d2c2e;
   --text-muted: #7f6a64;
   --primary: #d58936;
   --primary-dark: #a45d1c;
-  --accent: #6b9080;
+  --accent: #52796f;
   --danger: #d64545;
   --border: #d5bdaf;
   --shadow: 0 4px 12px rgba(61, 44, 46, 0.08);
-  --cell-bg: #fffcf9;
+  --cell-bg: #ffffff;
   --cell-fixed: #e6ccb2;
+  --highlight: rgba(213, 137, 54, 0.22);
 }
 [data-theme="light"] {
-  --bg: #f8f9fa;
+  --bg: #f4f6f9;
   --surface: #ffffff;
   --surface-2: #e9ecef;
-  --text: #212529;
-  --text-muted: #6c757d;
-  --primary: #3b82f6;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --primary: #2563eb;
   --primary-dark: #1d4ed8;
-  --accent: #10b981;
-  --danger: #ef4444;
-  --border: #ced4da;
+  --accent: #059669;
+  --danger: #dc2626;
+  --border: #cbd5e1;
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   --cell-bg: #ffffff;
   --cell-fixed: #e2e8f0;
+  --highlight: rgba(37, 99, 235, 0.16);
 }
 [data-theme="dark"] {
   --bg: #18181b;
@@ -48,12 +50,13 @@
   --text-muted: #a1a1aa;
   --primary: #f59e0b;
   --primary-dark: #d97706;
-  --accent: #34d399;
+  --accent: #10b981;
   --danger: #f87171;
   --border: #52525b;
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   --cell-bg: #27272a;
   --cell-fixed: #3f3f46;
+  --highlight: rgba(245, 158, 11, 0.22);
 }
 
 * {
@@ -78,12 +81,13 @@ html, body {
 
 svg {
   shape-rendering: geometricPrecision;
+  display: block;
 }
 
 .app-container {
   max-width: 500px;
   margin: 0 auto;
-  padding: env(safe-area-inset-top, 12px) 14px calc(env(safe-area-inset-bottom, 16px) + 16px);
+  padding: env(safe-area-inset-top, 12px) 12px calc(env(safe-area-inset-bottom, 16px) + 16px);
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -93,43 +97,44 @@ svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0 12px;
+  gap: 6px;
+  padding: 6px 0 10px;
 }
 .brand-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-weight: 900;
+  font-size: 1.1rem;
 }
 .icon-btn {
   background: var(--surface);
   color: var(--text);
   border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 7px 11px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  border-radius: 11px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   box-shadow: 0 2px 0 var(--border);
-  transition: background-color 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+  transition: background-color 0.06s ease, box-shadow 0.06s ease, border-color 0.06s ease;
 }
-.icon-btn:active {
-  background: var(--surface-2);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
-  border-color: var(--primary);
+.icon-btn:active, .icon-btn.active-tool {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.22);
+  border-color: var(--primary-dark);
 }
 
 .hero-card {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -139,29 +144,32 @@ svg {
 }
 .hero-text h1 {
   margin: 0 0 4px;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 .hero-text p {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
-@keyframes capyFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+
+@keyframes earTwitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-10deg); }
+  96% { transform: rotate(6deg); }
 }
 @keyframes steamRise {
-  0% { opacity: 0.2; transform: translateY(2px); }
+  0% { opacity: 0.15; transform: translateY(2px); }
   50% { opacity: 0.85; transform: translateY(-3px); }
-  100% { opacity: 0.2; transform: translateY(-7px); }
+  100% { opacity: 0.15; transform: translateY(-7px); }
 }
-.capy-float {
-  animation: capyFloat 3.2s ease-in-out infinite;
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
 }
-.steam-anim {
-  animation: steamRise 2.4s ease-in-out infinite;
-}
+.ear-anim { transform-origin: 36px 22px; animation: earTwitch 4.2s infinite; }
+.steam-anim { animation: steamRise 2.5s ease-in-out infinite; }
+.glow-anim { animation: glowPulse 2.2s ease-in-out infinite; }
 
 .game-grid {
   display: grid;
@@ -172,15 +180,16 @@ svg {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 16px;
-  padding: 12px 10px;
+  padding: 11px 9px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
   box-shadow: 0 3px 0 var(--border);
-  transition: background-color 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+  transition: background-color 0.06s ease, box-shadow 0.06s ease, border-color 0.06s ease;
+  position: relative;
 }
 .game-card:active {
   background: var(--surface-2);
@@ -188,13 +197,22 @@ svg {
   box-shadow: inset 0 2px 6px rgba(0,0,0,0.18);
 }
 .game-card .g-title {
-  font-weight: 800;
+  font-weight: 900;
   font-size: 0.92rem;
 }
 .game-card .g-sub {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
   line-height: 1.25;
+}
+.record-badge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-top: 2px;
 }
 
 .game-header {
@@ -204,31 +222,31 @@ svg {
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 14px;
-  padding: 8px 12px;
-  margin-bottom: 10px;
+  padding: 7px 11px;
+  margin-bottom: 8px;
   box-shadow: var(--shadow);
 }
 .active-game-badge {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-weight: 900;
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 .timer-pill {
   font-variant-numeric: tabular-nums;
   background: var(--surface-2);
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .controls-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 5px;
+  margin-bottom: 8px;
   align-items: center;
   justify-content: space-between;
 }
@@ -237,17 +255,17 @@ select.pill-select {
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  padding: 6px 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  padding: 6px 7px;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 .primary-btn {
   background: var(--primary);
   color: #fff;
   border: none;
   border-radius: 10px;
-  padding: 7px 12px;
-  font-size: 0.8rem;
+  padding: 6px 11px;
+  font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 2px 0 var(--primary-dark);
@@ -261,7 +279,7 @@ select.pill-select {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 16px;
-  padding: 10px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -269,24 +287,34 @@ select.pill-select {
   box-shadow: var(--shadow);
   touch-action: none;
   position: relative;
+  overflow: hidden;
+}
+
+.bottom-tools {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
 }
 
 .status-bar {
-  margin-top: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  margin-top: 7px;
+  font-size: 0.8rem;
+  font-weight: 800;
   color: var(--text-muted);
   text-align: center;
   min-height: 1.2em;
 }
 
 .tactile-cell {
-  transition: background-color 0.06s ease, box-shadow 0.06s ease;
+  transition: background-color 0.05s ease, box-shadow 0.05s ease;
 }
 .tactile-cell:active {
-  box-shadow: inset 0 0 0 2px var(--primary), inset 0 2px 5px rgba(0,0,0,0.2);
+  box-shadow: inset 0 0 0 2px var(--primary), inset 0 2px 5px rgba(0,0,0,0.22);
 }
 
+/* 2048 Smooth Board */
 .g2048-container {
   position: relative;
   width: 312px;
@@ -316,37 +344,32 @@ select.pill-select {
   align-items: center;
   justify-content: center;
   font-weight: 900;
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: 0 2px 5px rgba(0,0,0,0.14);
 }
 @keyframes tilePop {
-  0% { opacity: 0.2; box-shadow: 0 0 0 4px var(--primary); }
+  0% { opacity: 0.25; box-shadow: 0 0 0 4px var(--primary); }
   100% { opacity: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.14); }
 }
 @keyframes tileMerge {
-  0% { box-shadow: 0 0 0 5px #fbbf24; filter: brightness(1.18); }
+  0% { box-shadow: 0 0 0 5px #fbbf24; filter: brightness(1.16); }
   100% { box-shadow: 0 2px 5px rgba(0,0,0,0.14); filter: brightness(1); }
 }
-.tile-new {
-  animation: tilePop 0.24s ease-out;
-}
-.tile-merged {
-  animation: tileMerge 0.26s ease-out;
-}
+.tile-new { animation: tilePop 0.22s ease-out; }
+.tile-merged { animation: tileMerge 0.24s ease-out; z-index: 5; }
 
+/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.52);
+  background: rgba(0,0,0,0.55);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 18px;
   z-index: 100;
 }
-.modal-backdrop.open {
-  display: flex;
-}
+.modal-backdrop.open { display: flex; }
 .modal-box {
   background: var(--surface);
   color: var(--text);
@@ -360,20 +383,12 @@ select.pill-select {
   position: relative;
   overflow: hidden;
 }
-.modal-box h2 {
-  margin: 8px 0 6px;
-  font-size: 1.3rem;
-}
-.modal-box p {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-  margin: 0 0 14px;
-}
+.modal-box h2 { margin: 8px 0 6px; font-size: 1.25rem; }
+.modal-box p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0 0 14px; }
 
 @keyframes confettiFall {
   0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(280px) rotate(360deg); opacity: 0; }
+  100% { transform: translateY(290px) rotate(360deg); opacity: 0; }
 }
 .confetti-piece {
   position: absolute;
@@ -386,24 +401,22 @@ select.pill-select {
 .num-pad {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: 5px;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .num-btn {
   background: var(--surface-2);
   color: var(--text);
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  padding: 10px 0;
-  font-weight: 800;
+  padding: 9px 0;
+  font-weight: 900;
   font-size: 1rem;
   cursor: pointer;
 }
-.num-btn:active {
-  background: var(--primary);
-  color: #fff;
-}
+.num-btn:active { background: var(--primary); color: #fff; }
+.num-btn.done-num { opacity: 0.35; }
 </style>
 </head>
 <body>
@@ -413,7 +426,7 @@ select.pill-select {
       <span id="headerCapyIcon"></span>
       <span id="uiAppTitle">カピバラゲームズ</span>
     </div>
-    <div style="display:flex; gap:6px;">
+    <div style="display:flex; gap:5px;">
       <button class="icon-btn" id="btnHome" style="display:none;" onclick="goHome()">🏠 <span data-i18n="home">ホーム</span></button>
       <button class="icon-btn" onclick="cycleTheme()" id="btnTheme">☕️</button>
       <button class="icon-btn" onclick="toggleLang()" id="btnLang">EN</button>
@@ -421,17 +434,19 @@ select.pill-select {
     </div>
   </div>
 
+  <!-- HOME VIEW -->
   <div id="homeView">
     <div class="hero-card">
       <div class="hero-text">
         <h1 data-i18n="heroTitle">もでーん論理パズル10選</h1>
         <p data-i18n="heroSub">機内モードでも無限に遊べる純粋論理パズル集</p>
       </div>
-      <div class="capy-float" id="heroCapyArt"></div>
+      <div id="heroCapyArt"></div>
     </div>
     <div class="game-grid" id="gameGrid"></div>
   </div>
 
+  <!-- GAME VIEW -->
   <div id="gameView" style="display:none;">
     <div class="game-header">
       <div class="active-game-badge">
@@ -445,12 +460,13 @@ select.pill-select {
     </div>
 
     <div class="controls-row" id="gameControls"></div>
-
     <div class="board-wrap" id="boardWrap"></div>
+    <div class="bottom-tools" id="bottomTools"></div>
     <div class="status-bar" id="statusBar"></div>
   </div>
 </div>
 
+<!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
   <div class="modal-box" id="modalBox">
     <div id="confettiLayer"></div>
@@ -462,46 +478,157 @@ select.pill-select {
 </div>
 
 <script>
-function capySVG(type = 'yuzu', size = 44) {
-  const body = `<ellipse cx="32" cy="38" rx="22" ry="16" fill="#b07d56" stroke="#3d2c2e" stroke-width="2.5"/>
-    <ellipse cx="45" cy="30" rx="13" ry="11" fill="#c38e67" stroke="#3d2c2e" stroke-width="2.5"/>
-    <ellipse cx="37" cy="21" rx="3.2" ry="4.2" fill="#8c5a3c" stroke="#3d2c2e" stroke-width="2"/>
-    <path d="M44 28 Q47 26 50 28" fill="none" stroke="#3d2c2e" stroke-width="2.2" stroke-linecap="round"/>
-    <ellipse cx="55" cy="31" rx="3" ry="2.2" fill="#5c3a28"/>
-    <path d="M51 35 Q54 37 56 35" fill="none" stroke="#3d2c2e" stroke-width="1.8" stroke-linecap="round"/>`;
+/* ==========================================================
+   1. HIGH-CRAFT VECTOR CAPYBARA & TREE ARTWORK
+========================================================== */
+function capySVG(type = 'yuzu', size = 46) {
+  const uid = Math.random().toString(36).slice(2, 7);
+  const defs = `<defs>
+    <linearGradient id="fur_${uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d49e72"/>
+      <stop offset="65%" stop-color="#b87e52"/>
+      <stop offset="100%" stop-color="#96613b"/>
+    </linearGradient>
+    <linearGradient id="snout_${uid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a86f46"/>
+      <stop offset="100%" stop-color="#7c4d2d"/>
+    </linearGradient>
+    <radialGradient id="yuzu_${uid}" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+    <linearGradient id="tub_${uid}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="gold_${uid}" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+  </defs>`;
 
-  let extra = '';
-  if (type === 'yuzu') {
-    extra = `<circle cx="44" cy="16" r="5.5" fill="#facc15" stroke="#3d2c2e" stroke-width="2"/>
-             <ellipse cx="47" cy="11" rx="3.5" ry="1.8" transform="rotate(-20 47 11)" fill="#4ade80" stroke="#3d2c2e" stroke-width="1.5"/>`;
-  } else if (type === 'onsen') {
-    extra = `<path d="M8 42 Q32 46 56 42 L54 54 Q32 58 10 54 Z" fill="#60a5fa" opacity="0.75" stroke="#3d2c2e" stroke-width="2"/>
-             <circle cx="44" cy="16" r="5" fill="#facc15" stroke="#3d2c2e" stroke-width="2"/>
-             <path class="steam-anim" d="M16 24 Q13 18 16 12" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
-             <path class="steam-anim" d="M24 22 Q21 16 24 10" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>`;
-  } else if (type === 'crown') {
-    extra = `<polygon points="37,19 39,11 44,16 49,10 51,19" fill="#fbbf24" stroke="#3d2c2e" stroke-width="2" stroke-linejoin="round"/>
-             <circle cx="20" cy="16" r="2.5" fill="#facc15"/>
-             <circle cx="56" cy="14" r="2.5" fill="#facc15"/>`;
-  } else if (type === 'shock') {
-    extra = `<circle cx="46" cy="28" r="3" fill="#fff" stroke="#3d2c2e" stroke-width="2"/>
-             <circle cx="46" cy="28" r="1.2" fill="#3d2c2e"/>
-             <path d="M32 14 Q30 20 32 22 Q34 20 32 14 Z" fill="#38bdf8" stroke="#3d2c2e" stroke-width="1.5"/>`;
-  } else if (type === 'leaf') {
-    extra = `<ellipse cx="44" cy="17" rx="6" ry="3" transform="rotate(-15 44 17)" fill="#4ade80" stroke="#3d2c2e" stroke-width="2"/>`;
-  } else if (type === 'tub') {
-    extra = `<rect x="37" y="13" width="14" height="7" rx="2" fill="#eab308" stroke="#3d2c2e" stroke-width="2"/>`;
-  } else if (type === 'dango') {
-    extra = `<circle cx="44" cy="16" r="3.5" fill="#f472b6" stroke="#3d2c2e" stroke-width="1.6"/>
-             <circle cx="44" cy="10" r="3.5" fill="#fef08a" stroke="#3d2c2e" stroke-width="1.6"/>`;
-  } else if (type === 'god') {
-    extra = `<ellipse cx="44" cy="10" rx="9" ry="3" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-             <polygon points="38,19 41,13 44,17 47,13 50,19" fill="#fbbf24" stroke="#3d2c2e" stroke-width="1.6"/>`;
+  if (type === 'tree') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="57" rx="16" ry="4" fill="rgba(61,44,46,0.16)"/>
+      <rect x="28" y="43" width="8" height="14" rx="2" fill="#854d0e" stroke="#3d2c2e" stroke-width="2.2"/>
+      <path d="M12 45 L32 23 L52 45 Z" fill="#4ade80" stroke="#3d2c2e" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M16 33 L32 14 L48 33 Z" fill="#22c55e" stroke="#3d2c2e" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M21 22 L32 7 L43 22 Z" fill="#86efac" stroke="#3d2c2e" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>`;
   }
 
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${body}${extra}</svg>`;
+  if (type === 'cold_tub') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="56" rx="22" ry="4.5" fill="rgba(61,44,46,0.15)"/>
+      <path d="M12 34 L16 53 Q32 58 48 53 L52 34 Z" fill="url(#tub_${uid})" stroke="#3d2c2e" stroke-width="2.3" stroke-linejoin="round"/>
+      <ellipse cx="32" cy="34" rx="20" ry="6" fill="#93c5fd" stroke="#3d2c2e" stroke-width="2.2"/>
+      <path d="M13 41 Q32 45 51 41" fill="none" stroke="#78350f" stroke-width="2.2"/>
+      <path d="M15 48 Q32 52 49 48" fill="none" stroke="#78350f" stroke-width="2.2"/>
+    </svg>${defs}`;
+  }
+
+  if (type === 'normal') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${defs}
+      <ellipse cx="32" cy="53" rx="25" ry="5" fill="rgba(61,44,46,0.16)"/>
+      <path d="M10 47 Q7 51 13 51 L19 51" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M11 44 C10 30, 24 25, 36 26 C42 20, 54 22, 56 32 C58 39, 53 46, 46 47 L17 48 C12 48, 11 46, 11 44 Z" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M44 47 L49 51 L41 51" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse class="ear-anim" cx="37" cy="23" rx="3.3" ry="4.5" fill="#8c5a3c" stroke="#3d2c2e" stroke-width="2"/>
+      <path d="M44 31 Q47 33 50 31" fill="none" stroke="#3d2c2e" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="44" cy="35" rx="3" ry="1.6" fill="#f87171" opacity="0.45"/>
+      <path d="M51 28 C55 29, 57 34, 54 38 C52 40, 49 39, 49 35 Z" fill="url(#snout_${uid})" opacity="0.55"/>
+      <circle cx="54.5" cy="31.5" r="1.4" fill="#3d2c2e"/>
+      <path d="M51 36 Q53 38 55 36.5" fill="none" stroke="#3d2c2e" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (type === 'onsen') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${defs}
+      <ellipse cx="32" cy="57" rx="22" ry="4" fill="rgba(61,44,46,0.16)"/>
+      <path d="M18 35 C18 22, 27 18, 35 18 C44 18, 49 23, 49 35 Z" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.3"/>
+      <ellipse class="ear-anim" cx="23" cy="20" rx="3.2" ry="4.2" fill="#8c5a3c" stroke="#3d2c2e" stroke-width="2"/>
+      <ellipse class="ear-anim" cx="42" cy="20" rx="3.2" ry="4.2" fill="#8c5a3c" stroke="#3d2c2e" stroke-width="2"/>
+      <rect x="26" y="13" width="14" height="6" rx="2.5" fill="#ffffff" stroke="#3d2c2e" stroke-width="1.8"/>
+      <circle cx="33" cy="11" r="3.6" fill="url(#yuzu_${uid})" stroke="#3d2c2e" stroke-width="1.6"/>
+      <path d="M24 26 Q27 28 29 26" fill="none" stroke="#3d2c2e" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M38 26 Q40 28 43 26" fill="none" stroke="#3d2c2e" stroke-width="2.1" stroke-linecap="round"/>
+      <ellipse cx="23" cy="29.5" rx="2.8" ry="1.5" fill="#f87171" opacity="0.5"/>
+      <ellipse cx="44" cy="29.5" rx="2.8" ry="1.5" fill="#f87171" opacity="0.5"/>
+      <path d="M30 30 Q33.5 32.5 37 30" fill="none" stroke="#3d2c2e" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M11 35 L15 54 Q32 59 49 54 L53 35 Z" fill="url(#tub_${uid})" stroke="#3d2c2e" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M12 35 Q32 39 52 35" fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+      <path d="M13 42 Q32 46 51 42" fill="none" stroke="#78350f" stroke-width="2.2"/>
+      <path d="M14 49 Q32 53 50 49" fill="none" stroke="#78350f" stroke-width="2.2"/>
+      <path class="steam-anim" d="M14 25 Q11 19 14 13" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="steam-anim" d="M51 24 Q54 18 51 12" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (type === 'shock') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${defs}
+      <ellipse cx="32" cy="56" rx="18" ry="4" fill="rgba(61,44,46,0.16)"/>
+      <path d="M19 49 C15 41, 17 28, 25 22 L23 18 L28 19 L31 15 L34 19 L40 17 L41 22 C49 26, 51 39, 46 49 L41 53 L24 53 Z" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.3" stroke-linejoin="round"/>
+      <circle cx="38" cy="27" r="4.2" fill="#ffffff" stroke="#3d2c2e" stroke-width="2"/>
+      <circle cx="39" cy="27" r="1.6" fill="#3d2c2e"/>
+      <ellipse cx="45" cy="34" rx="2.8" ry="3.8" fill="#7f1d1d" stroke="#3d2c2e" stroke-width="1.8"/>
+      <path d="M25 14 Q22 21 25 24 Q28 21 25 14 Z" fill="#38bdf8" stroke="#3d2c2e" stroke-width="1.6"/>
+      <path d="M12 22 L16 25 M10 29 L15 30" stroke="#3d2c2e" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (type === 'god') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${defs}
+      <circle class="glow-anim" cx="32" cy="35" r="26" fill="#fef08a" opacity="0.55"/>
+      <ellipse cx="32" cy="55" rx="20" ry="4" fill="rgba(61,44,46,0.16)"/>
+      <path d="M16 48 C14 35, 22 23, 34 23 C45 23, 51 31, 50 45 C49 51, 43 53, 33 53 L21 53 C17 53, 16 50, 16 48 Z" fill="url(#gold_${uid})" stroke="#3d2c2e" stroke-width="2.3"/>
+      <ellipse cx="35" cy="11" rx="11" ry="3.2" fill="none" stroke="#f59e0b" stroke-width="2.6"/>
+      <path d="M27 21 Q31 15 36 21" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M36 31 Q39 33 42 31" fill="none" stroke="#3d2c2e" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M44 35 Q46.5 37 48.5 35.5" fill="none" stroke="#3d2c2e" stroke-width="1.9" stroke-linecap="round"/>
+      <ellipse cx="47.5" cy="31.5" rx="1.5" ry="1.2" fill="#3d2c2e"/>
+    </svg>`;
+  }
+
+  // Sitting cute Capybara variants: yuzu, crown, dango, leaf, tub
+  let topProp = '';
+  if (type === 'yuzu') {
+    topProp = `<circle cx="36" cy="13" r="6.2" fill="url(#yuzu_${uid})" stroke="#3d2c2e" stroke-width="2"/>
+               <ellipse cx="40" cy="7.5" rx="4.2" ry="2" transform="rotate(-22 40 7.5)" fill="#4ade80" stroke="#3d2c2e" stroke-width="1.6"/>`;
+  } else if (type === 'crown') {
+    topProp = `<polygon points="28,18 30,9 36,15 42,8 44,18" fill="#fbbf24" stroke="#3d2c2e" stroke-width="2" stroke-linejoin="round"/>
+               <circle cx="15" cy="16" r="2.2" fill="#facc15"/>
+               <circle cx="52" cy="14" r="2.2" fill="#facc15"/>`;
+  } else if (type === 'leaf') {
+    topProp = `<path d="M33 17 Q39 8 47 13 Q41 19 33 17 Z" fill="#4ade80" stroke="#3d2c2e" stroke-width="1.8" stroke-linejoin="round"/>`;
+  } else if (type === 'tub') {
+    topProp = `<path d="M29 11 L31 18 L43 18 L45 11 Z" fill="url(#tub_${uid})" stroke="#3d2c2e" stroke-width="1.8" stroke-linejoin="round"/>`;
+  } else if (type === 'dango') {
+    topProp = `<line x1="45" y1="45" x2="58" y2="33" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+               <circle cx="49" cy="41" r="3.4" fill="#f472b6" stroke="#3d2c2e" stroke-width="1.5"/>
+               <circle cx="53" cy="37" r="3.4" fill="#ffffff" stroke="#3d2c2e" stroke-width="1.5"/>
+               <circle cx="57" cy="33" r="3.4" fill="#4ade80" stroke="#3d2c2e" stroke-width="1.5"/>`;
+  }
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${defs}
+    <ellipse cx="32" cy="56" rx="18" ry="4" fill="rgba(61,44,46,0.16)"/>
+    <path d="M17 48 C15 35, 22 20, 35 19 C45 18, 52 24, 51 34 C50 40, 48 47, 44 52 L22 53 C18 53, 17 50, 17 48 Z" fill="url(#fur_${uid})" stroke="#3d2c2e" stroke-width="2.3" stroke-linejoin="round"/>
+    <ellipse class="ear-anim" cx="27" cy="19" rx="3.4" ry="4.5" fill="#8c5a3c" stroke="#3d2c2e" stroke-width="2"/>
+    <path d="M35 28 Q38 30 41 28" fill="none" stroke="#3d2c2e" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="36" cy="32.5" rx="2.8" ry="1.5" fill="#f87171" opacity="0.45"/>
+    <ellipse cx="48.5" cy="28.5" rx="1.6" ry="1.2" fill="#3d2c2e"/>
+    <path d="M44 33 Q46.5 35.5 49 33.5" fill="none" stroke="#3d2c2e" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M33 41 Q38 41 38 45 Q38 48 33 48" fill="none" stroke="#3d2c2e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M21 53 C17 53, 16 48, 22 47" fill="none" stroke="#3d2c2e" stroke-width="2" stroke-linecap="round"/>
+    ${topProp}
+  </svg>`;
 }
 
+/* ==========================================================
+   2. SOUND, HAPTICS & LOCAL STORAGE RECORDS
+========================================================== */
 let soundOn = true;
 let audioCtx = null;
 
@@ -510,7 +637,7 @@ function playTick(type = 'tap') {
     if (type === 'place') navigator.vibrate(14);
     else if (type === 'tap') navigator.vibrate(7);
     else if (type === 'clear') navigator.vibrate([30, 40, 30, 40, 60]);
-    else if (type === 'error') navigator.vibrate([60, 40, 60]);
+    else if (type === 'error') navigator.vibrate([55, 35, 55]);
   }
   if (!soundOn) return;
   try {
@@ -522,20 +649,20 @@ function playTick(type = 'tap') {
 
     if (type === 'place') {
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(360, now);
-      osc.frequency.exponentialRampToValueAtTime(140, now + 0.055);
+      osc.frequency.setValueAtTime(380, now);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.055);
       gain.gain.setValueAtTime(0.22, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.start(now); osc.stop(now + 0.065);
     } else if (type === 'tap') {
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.exponentialRampToValueAtTime(260, now + 0.035);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.frequency.setValueAtTime(540, now);
+      osc.frequency.exponentialRampToValueAtTime(280, now + 0.032);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.045);
+      osc.start(now); osc.stop(now + 0.042);
     } else if (type === 'clear') {
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
         const o = audioCtx.createOscillator();
@@ -549,7 +676,7 @@ function playTick(type = 'tap') {
       });
     } else if (type === 'error') {
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.setValueAtTime(155, now);
       osc.frequency.linearRampToValueAtTime(95, now + 0.16);
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
@@ -559,6 +686,28 @@ function playTick(type = 'tap') {
   } catch (e) {}
 }
 
+function getRecords() {
+  try { return JSON.parse(localStorage.getItem('capy_records_v2') || '{}'); }
+  catch (e) { return {}; }
+}
+function saveClearRecord(gameId, sec) {
+  try {
+    const rec = getRecords();
+    if (!rec[gameId]) rec[gameId] = { wins: 0, best: null };
+    rec[gameId].wins++;
+    if (rec[gameId].best === null || sec < rec[gameId].best) rec[gameId].best = sec;
+    localStorage.setItem('capy_records_v2', JSON.stringify(rec));
+  } catch (e) {}
+}
+function formatSec(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+/* ==========================================================
+   3. I18N & THEMES
+========================================================== */
 let lang = 'ja';
 const themes = ['cafe', 'light', 'dark'];
 let themeIdx = 0;
@@ -582,17 +731,18 @@ const I18N = {
     nextBtn: '次の問題へ',
     retryBtn: 'もう一度',
     closeBtn: '閉じる',
+    continueBtn: '4096へ続ける',
     games: {
-      nonogram: { name: 'ノノグラム', sub: '数字ヒントでお絵かき論理', help: '上と左の数字は、その列・行に連続して塗るマスの数を表します。数字が複数ある場合は間に1マス以上の空白が入ります。\n\n【操作】タップで塗り／再度タップで×・なぞり連続入力対応。' },
-      capydoku: { name: 'かぴどく', sub: '各エリア・行・列に1匹配置', help: 'すべての行・列・色分けされたエリアにカピバラを1匹ずつ配置します。カピバラ同士はタテ・ヨコ・ナナメに隣り合えません。\n\n【操作】シングルタップで「×」、ダブルタップで「カピバラ」、指を滑らせて連続「×」入力！' },
-      sudoku: { name: '数独', sub: '1〜9を重複なく埋める王道', help: 'タテ・ヨコ・3×3の太枠ブロックすべてに1〜9の数字を1つずつ入れます。\n\n【モード】「ガチ」では間違った数字もそのまま入力され、全マス埋めて正解ならクリアになります。' },
-      sweeper: { name: 'カピスイーパー', sub: '初手安全＆運ゲーなし推理', help: '数字の周囲8マスに隠れたワニ（危険マス）をすべて避けて、安全なマスをすべて開くとクリアです。\n\n【操作】タップで開く／切替ボタンで旗を立てます。' },
-      g2048: { name: 'カピ2048', sub: 'スライド合体で神カピへ進化', help: '上下左右にスワイプして同じ数字のカピバラを合体させ、2048を目指します。\n\n【モード】「サクサク」を選ぶと4や8も出現し、テンポよく進化します！' },
-      capylink: { name: 'カピリンク', sub: '全マス通って同じペアを結ぶ', help: '同じ色のカピバラ同士を線でつなぎます。線は交差できず、盤面のすべてのマスを通過するとクリアです！\n\n【操作】カピバラから指でなぞって線を引きます。' },
-      lights: { name: '温泉ライツアウト', sub: '全マスに温泉♨️を灯そう', help: 'マスをタップすると、そのマスと上下左右の温泉（♨️）が反転します。盤面のすべてのマスに温泉♨️が揃ったらクリアです！' },
-      slither: { name: 'カピループ', sub: '数字をヒントに1つの輪を作る', help: '点と点の間に線を引いて、交差や枝分かれのない「1つの大きな輪っか」を作ります。マスの数字（0〜3）は、そのマスの4辺に引く線の本数を表します。\n\n【操作】辺をタップで「線」→「×」→「空白」に切り替わります。' },
-      tents: { name: 'カピテント', sub: '木の隣にカピバラを配置', help: 'すべての木（🌲）のタテ・ヨコ隣にカピバラを1匹ずつ配置します。カピバラ同士はナナメも含め隣り合えず、外周の数字はその列・行のカピバラの数を示します。\n\n【操作】シングルタップで「×」、ダブルタップで「カピバラ」、連続なぞり対応。' },
-      hashi: { name: 'カピブリッジ', sub: '島同士を1〜2本の橋で結ぶ', help: 'カピバラの島同士をタテ・ヨコの橋（1本または2本）でつなぎます。各島の数字とつながる橋の本数を一致させ、すべての島を1つにつなげるとクリアです（橋同士の交差は不可）。\n\n【操作】2つの島を順にタップ（または橋をタップ）で接続します。' }
+      nonogram: { name: 'ノノグラム', sub: '5×5〜20×20 お絵かき論理', help: '上と左の数字は、その列・行に連続して塗るマスの数を表します。数字が複数ある場合は間に1マス以上の空白が入ります。\n\n【操作】タップ＆なぞりで入力。下の切替ボタンで「塗り／×」を固定することもできます。' },
+      capydoku: { name: 'かぴどく', sub: '5×5〜9×9(2匹) 領域論理', help: 'すべての行・列・色分けエリアにカピバラを配置します（8×8・9×9は各2匹ずつ！）。カピバラ同士はタテ・ヨコ・ナナメに隣り合えません。\n\n【操作】シングルタップ・連続なぞりで「×」、ダブルタップで「カピバラ」配置！' },
+      sudoku: { name: '数独', sub: 'メモ機能付き純粋9×9数独', help: 'タテ・ヨコ・3×3ブロックすべてに1〜9の数字を1つずつ入れます。\n\n【便利機能】「メモ」ONで候補数字を小さく書き込めます。「ガチ」では誤入力もそのまま進み、全マス一致でクリアになります。' },
+      sweeper: { name: 'カピスイーパー', sub: '初級〜上級 ワニ推理パズル', help: '数字の周囲8マスに隠れたワニを避けて、安全なマスをすべて開くとクリアです。\n\n【操作】タップで開く／切替ボタンまたは長押しで旗を立てます。' },
+      g2048: { name: 'カピ2048', sub: '通常＆サクサク神カピ進化', help: '上下左右にスワイプして同じ数字のカピバラを合体させ、2048（神カピバラ）を目指します。\n\n【モード】「サクサク」を選ぶと4や8も出現し、ハイスピードで進化します！' },
+      capylink: { name: 'カピリンク', sub: '全マス通過でペアを結ぶ', help: '同じ色のカピバラ同士をパイプでつなぎます。線は交差できず、盤面のすべてのマスを通過するとクリアです！' },
+      lights: { name: '温泉ライツアウト', sub: '全マスに温泉カピを灯そう', help: 'マスをタップすると、そのマスと上下左右の湯船が反転します。すべての木桶に温泉カピバラが揃ったらクリアです！' },
+      slither: { name: 'カピループ', sub: '数字をヒントに1つの輪を作る', help: '点と点の間に線を引いて、交差や枝分かれのない「1つの大きな輪っか」を作ります。数字（0〜3）はそのマスの4辺に引く線の本数です。\n\n【操作】辺をタップ（またはなぞり）で線引き・×メモができます。' },
+      tents: { name: 'カピテント', sub: '木の隣にカピバラを配置', help: 'すべての木のタテ・ヨコ隣にカピバラを1匹ずつ配置します。カピバラ同士はナナメも含め隣り合えず、外周の数字はその列・行のカピバラの数を示します。\n\n【操作】タップ＆なぞりで「×」、ダブルタップで「カピバラ」配置。' },
+      hashi: { name: 'カピブリッジ', sub: '島同士を1〜2本の橋で結ぶ', help: 'カピバラの島同士をタテ・ヨコの橋（1本または2本）でつなぎます。各島の数字と橋の本数を一致させ、すべての島を1つにつなげるとクリアです（橋の交差は不可）。' }
     }
   },
   en: {
@@ -613,24 +763,23 @@ const I18N = {
     nextBtn: 'Next Puzzle',
     retryBtn: 'Retry',
     closeBtn: 'Close',
+    continueBtn: 'Keep Going',
     games: {
-      nonogram: { name: 'Nonogram', sub: 'Picture logic with row/col clues', help: 'Numbers show consecutive filled cells in that row or column.\n\nTap to fill, tap again for X, or drag across cells.' },
-      capydoku: { name: 'Capydoku', sub: '1 Capy per row, col & region', help: 'Place 1 Capybara in each row, column, and colored region. Capybaras cannot touch even diagonally.\n\nSingle-tap for X, double-tap for Capybara, or drag to mark X.' },
-      sudoku: { name: 'Sudoku', sub: 'Classic 1-9 number placement', help: 'Fill every row, column, and 3x3 box with digits 1-9.\n\nStrict mode allows any digit without giving away answers early.' },
-      sweeper: { name: 'Capy Sweeper', sub: 'Safe start & pure deduction', help: 'Reveal all safe tiles without hitting hidden crocs. Numbers show adjacent crocs.' },
-      g2048: { name: 'Capy 2048', sub: 'Merge & evolve capybaras', help: 'Swipe to merge matching tiles up to 2048. Try Fast mode for higher starting tiles!' },
-      capylink: { name: 'Capy Link', sub: 'Connect pairs & fill every tile', help: 'Connect matching capybaras without crossing paths, visiting every single cell on the board.' },
-      lights: { name: 'Onsen Lights', sub: 'Light up all hot springs ♨️', help: 'Tap a tile to toggle it and its 4 neighbors. Light up ♨️ on every tile to win!' },
-      slither: { name: 'Capy Loop', sub: 'Form one single closed loop', help: 'Draw lines between dots to form one closed loop without branches. Numbers (0-3) show how many sides of that cell have lines.' },
-      tents: { name: 'Capy Tents', sub: 'Pair each tree with a capybara', help: 'Place one Capybara orthogonally next to each tree. Capybaras cannot touch even diagonally. Edge numbers show row/col counts.' },
-      hashi: { name: 'Capy Bridges', sub: 'Connect islands with 1-2 bridges', help: 'Connect islands horizontally or vertically with 1 or 2 bridges matching each island number. All islands must form one connected group.' }
+      nonogram: { name: 'Nonogram', sub: '5×5 to 20×20 picture logic', help: 'Numbers show consecutive filled cells in that row or column.\n\nTap or drag to fill/mark X.' },
+      capydoku: { name: 'Capydoku', sub: '5×5 to 9×9 (2-Capy) regions', help: 'Place 1 Capybara (2 in 8×8 & 9×9) per row, column, and colored region. Capybaras cannot touch even diagonally.\n\nSingle-tap/drag for X, double-tap for Capybara.' },
+      sudoku: { name: 'Sudoku', sub: 'Classic 9×9 with pencil notes', help: 'Fill every row, column, and 3×3 box with digits 1-9. Toggle Notes for candidate marks.' },
+      sweeper: { name: 'Capy Sweeper', sub: 'Easy to Hard croc deduction', help: 'Reveal all safe tiles without hitting hidden crocs. Long-press or toggle flag mode.' },
+      g2048: { name: 'Capy 2048', sub: 'Normal & Fast evolution', help: 'Swipe to merge matching capybaras up to 2048!' },
+      capylink: { name: 'Capy Link', sub: 'Connect pairs & fill every tile', help: 'Connect matching capybaras without crossing paths, visiting every single cell.' },
+      lights: { name: 'Onsen Lights', sub: 'Light up all hot springs', help: 'Tap a tub to toggle it and its 4 neighbors. Fill every tub with an Onsen Capybara!' },
+      slither: { name: 'Capy Loop', sub: 'Form one single closed loop', help: 'Draw lines between dots to form one closed loop without branches. Numbers (0-3) show adjacent line counts.' },
+      tents: { name: 'Capy Tents', sub: 'Pair each tree with a capybara', help: 'Place one Capybara orthogonally next to each tree. Capybaras cannot touch even diagonally.' },
+      hashi: { name: 'Capy Bridges', sub: 'Connect islands with 1-2 bridges', help: 'Connect islands horizontally or vertically with 1 or 2 bridges matching each island number.' }
     }
   }
 };
 
-function t(key) {
-  return I18N[lang][key] || key;
-}
+function t(key) { return I18N[lang][key] || key; }
 
 function applyI18N() {
   document.getElementById('uiAppTitle').textContent = t('appTitle');
@@ -657,6 +806,8 @@ function cycleTheme() {
   const th = themes[themeIdx];
   document.documentElement.setAttribute('data-theme', th === 'cafe' ? '' : th);
   document.getElementById('btnTheme').textContent = th === 'cafe' ? '☕️' : th === 'light' ? '☀️' : '🌙';
+  const meta = document.getElementById('metaThemeColor');
+  if (meta) meta.setAttribute('content', th === 'cafe' ? '#f5ebe0' : th === 'light' ? '#f4f6f9' : '#18181b');
 }
 
 function toggleSound() {
@@ -665,6 +816,9 @@ function toggleSound() {
   document.getElementById('btnSound').textContent = soundOn ? '🔊' : '🔇';
 }
 
+/* ==========================================================
+   4. NAVIGATION & TIMER
+========================================================== */
 const GAME_LIST = [
   { id: 'nonogram', art: 'leaf' },
   { id: 'capydoku', art: 'yuzu' },
@@ -696,22 +850,26 @@ function stopTimer() {
   timerInterval = null;
 }
 function updateTimerUI() {
-  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
-  const s = String(timerSec % 60).padStart(2, '0');
-  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  document.getElementById('timerDisplay').textContent = formatSec(timerSec);
 }
 
 function renderHomeGrid() {
   const grid = document.getElementById('gameGrid');
+  const recs = getRecords();
   grid.innerHTML = '';
   GAME_LIST.forEach(g => {
     const info = I18N[lang].games[g.id];
+    const r = recs[g.id];
+    const badgeText = r && r.wins > 0
+      ? (lang === 'ja' ? `🏆 ${r.wins}勝 · 最速 ${formatSec(r.best)}` : `🏆 ${r.wins} · Best ${formatSec(r.best)}`)
+      : (lang === 'ja' ? '未クリア' : 'New');
     const card = document.createElement('div');
     card.className = 'game-card';
     card.innerHTML = `
-      <div>${capySVG(g.art, 42)}</div>
+      <div>${capySVG(g.art, 46)}</div>
       <div class="g-title">${info.name}</div>
       <div class="g-sub">${info.sub}</div>
+      <div class="record-badge">${badgeText}</div>
     `;
     card.onclick = () => {
       playTick('place');
@@ -729,6 +887,7 @@ function goHome() {
   document.getElementById('homeView').style.display = 'block';
   document.getElementById('btnHome').style.display = 'none';
   document.getElementById('topBrand').style.display = 'flex';
+  renderHomeGrid();
 }
 
 function openGame(id) {
@@ -739,12 +898,12 @@ function openGame(id) {
   document.getElementById('gameView').style.display = 'block';
   document.getElementById('btnHome').style.display = 'inline-flex';
   document.getElementById('topBrand').style.display = 'none';
-  document.getElementById('activeGameIcon').innerHTML = capySVG(meta.art, 28);
+  document.getElementById('activeGameIcon').innerHTML = capySVG(meta.art, 30);
   document.getElementById('activeGameTitle').textContent = info.name;
   startCurrentGame(true);
 }
 
-function showModal(type, title, body, showNext = true) {
+function showModal(type, title, body, showNext = true, extraBtn = null) {
   stopTimer();
   const backdrop = document.getElementById('modalBackdrop');
   const artEl = document.getElementById('modalArt');
@@ -752,10 +911,11 @@ function showModal(type, title, body, showNext = true) {
   confetti.innerHTML = '';
 
   if (type === 'clear') {
+    saveClearRecord(currentGameId, timerSec);
     playTick('clear');
-    artEl.innerHTML = capySVG('crown', 72);
+    artEl.innerHTML = capySVG('crown', 78);
     const icons = ['🍊', '🌿', '✨', '♨️', '⭐'];
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 24; i++) {
       const p = document.createElement('div');
       p.className = 'confetti-piece';
       p.textContent = icons[i % icons.length];
@@ -765,15 +925,23 @@ function showModal(type, title, body, showNext = true) {
     }
   } else if (type === 'over') {
     playTick('error');
-    artEl.innerHTML = capySVG('shock', 72);
+    artEl.innerHTML = capySVG('shock', 78);
   } else {
-    artEl.innerHTML = capySVG('yuzu', 60);
+    artEl.innerHTML = capySVG('normal', 68);
   }
 
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalBody').textContent = body;
   const actions = document.getElementById('modalActions');
   actions.innerHTML = '';
+
+  if (extraBtn) {
+    const eb = document.createElement('button');
+    eb.className = 'primary-btn';
+    eb.textContent = extraBtn.label;
+    eb.onclick = () => { closeModal(); extraBtn.onClick(); };
+    actions.appendChild(eb);
+  }
 
   if (showNext) {
     const b1 = document.createElement('button');
@@ -801,96 +969,124 @@ function openHelp() {
   showModal('help', info.name, info.help, false);
 }
 
+/* ==========================================================
+   5. GAME DISPATCHER
+========================================================== */
 let gameState = {};
 
 function startCurrentGame(resetData = true) {
   if (resetData) startTimer();
   const wrap = document.getElementById('boardWrap');
   const ctrl = document.getElementById('gameControls');
+  const tools = document.getElementById('bottomTools');
   const status = document.getElementById('statusBar');
   wrap.innerHTML = '';
   ctrl.innerHTML = '';
+  tools.innerHTML = '';
   status.textContent = '';
 
   switch (currentGameId) {
-    case 'nonogram': initNonogram(ctrl, wrap, status, resetData); break;
-    case 'capydoku': initCapydoku(ctrl, wrap, status, resetData); break;
-    case 'sudoku': initSudoku(ctrl, wrap, status, resetData); break;
-    case 'sweeper': initSweeper(ctrl, wrap, status, resetData); break;
-    case 'g2048': init2048(ctrl, wrap, status, resetData); break;
-    case 'capylink': initCapylink(ctrl, wrap, status, resetData); break;
-    case 'lights': initLights(ctrl, wrap, status, resetData); break;
-    case 'slither': initSlither(ctrl, wrap, status, resetData); break;
-    case 'tents': initTents(ctrl, wrap, status, resetData); break;
-    case 'hashi': initHashi(ctrl, wrap, status, resetData); break;
+    case 'nonogram': initNonogram(ctrl, wrap, tools, status, resetData); break;
+    case 'capydoku': initCapydoku(ctrl, wrap, tools, status, resetData); break;
+    case 'sudoku': initSudoku(ctrl, wrap, tools, status, resetData); break;
+    case 'sweeper': initSweeper(ctrl, wrap, tools, status, resetData); break;
+    case 'g2048': init2048(ctrl, wrap, tools, status, resetData); break;
+    case 'capylink': initCapylink(ctrl, wrap, tools, status, resetData); break;
+    case 'lights': initLights(ctrl, wrap, tools, status, resetData); break;
+    case 'slither': initSlither(ctrl, wrap, tools, status, resetData); break;
+    case 'tents': initTents(ctrl, wrap, tools, status, resetData); break;
+    case 'hashi': initHashi(ctrl, wrap, tools, status, resetData); break;
   }
 }
 
-/* GAME 1: NONOGRAM */
-function initNonogram(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 1: NONOGRAM (5x5 / 10x10 / 15x15 / 20x20, 5-grid lines, Tool & Undo, Strict/Assist/1-Hit)
+========================================================== */
+function initNonogram(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.nono) {
     const size = gameState.nonoSize || 5;
-    const sol = Array.from({length: size}, () => Array.from({length: size}, () => Math.random() < 0.58 ? 1 : 0));
+    const mode = gameState.nonoMode || 'strict';
+    const sol = Array.from({length: size}, () => Array.from({length: size}, () => Math.random() < 0.56 ? 1 : 0));
     for (let i = 0; i < size; i++) {
       if (!sol[i].includes(1)) sol[i][Math.floor(Math.random()*size)] = 1;
       if (!sol.some(r => r[i] === 1)) sol[Math.floor(Math.random()*size)][i] = 1;
     }
-    const rowClues = sol.map(r => {
+    const getRuns = arr => {
       const c = []; let run = 0;
-      r.forEach(v => { if (v) run++; else if (run) { c.push(run); run = 0; } });
+      arr.forEach(v => { if (v) run++; else if (run) { c.push(run); run = 0; } });
       if (run) c.push(run);
       return c.length ? c : [0];
-    });
-    const colClues = Array.from({length: size}, (_, cIdx) => {
-      const c = []; let run = 0;
-      for (let r = 0; r < size; r++) {
-        if (sol[r][cIdx]) run++; else if (run) { c.push(run); run = 0; }
-      }
-      if (run) c.push(run);
-      return c.length ? c : [0];
-    });
-    gameState.nono = { size, sol, grid: Array.from({length: size}, () => Array(size).fill(0)), rowClues, colClues };
+    };
+    const rowClues = sol.map(r => getRuns(r));
+    const colClues = Array.from({length: size}, (_, cIdx) => getRuns(sol.map(r => r[cIdx])));
+    gameState.nono = {
+      size, sol, mode,
+      grid: Array.from({length: size}, () => Array(size).fill(0)),
+      rowClues, colClues,
+      tool: 'auto', // auto | fill | cross
+      history: []
+    };
   }
   const st = gameState.nono;
+  st.mode = gameState.nonoMode || st.mode;
 
   ctrl.innerHTML = `
     <select class="pill-select" id="nonoSizeSel">
       <option value="5" ${st.size===5?'selected':''}>5×5</option>
-      <option value="8" ${st.size===8?'selected':''}>8×8</option>
       <option value="10" ${st.size===10?'selected':''}>10×10</option>
+      <option value="15" ${st.size===15?'selected':''}>15×15</option>
+      <option value="20" ${st.size===20?'selected':''}>20×20</option>
+    </select>
+    <select class="pill-select" id="nonoModeSel">
+      <option value="strict" ${st.mode==='strict'?'selected':''}>${t('modeStrict')}</option>
+      <option value="assist" ${st.mode==='assist'?'selected':''}>${t('modeAssist')}</option>
+      <option value="onehit" ${st.mode==='onehit'?'selected':''}>${t('modeOneHit')}</option>
     </select>
     <button class="primary-btn" id="nonoNewBtn">${t('newGame')}</button>
   `;
   document.getElementById('nonoSizeSel').onchange = e => { gameState.nonoSize = +e.target.value; startCurrentGame(true); };
+  document.getElementById('nonoModeSel').onchange = e => { gameState.nonoMode = e.target.value; st.mode = e.target.value; playTick('tap'); };
   document.getElementById('nonoNewBtn').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
-  const cellPx = st.size <= 5 ? 40 : st.size <= 8 ? 28 : 23;
+  const maxClueCols = Math.max(...st.rowClues.map(c => c.length));
+  const availW = Math.min(window.innerWidth - 44, 440) - (maxClueCols * 12 + 12);
+  const cellPx = Math.max(12, Math.min(36, Math.floor(availW / st.size)));
+  const clueFont = st.size >= 15 ? '0.6rem' : '0.72rem';
+
   const table = document.createElement('table');
   table.style.borderCollapse = 'collapse';
   let dragMode = null;
 
   const trTop = document.createElement('tr');
   trTop.appendChild(document.createElement('td'));
+  const colThs = [];
   for (let c = 0; c < st.size; c++) {
     const td = document.createElement('td');
     td.style.textAlign = 'center';
     td.style.verticalAlign = 'bottom';
-    td.style.fontSize = '0.72rem';
-    td.style.fontWeight = '800';
-    td.style.paddingBottom = '4px';
+    td.style.fontSize = clueFont;
+    td.style.fontWeight = '900';
+    td.style.lineHeight = '1.05';
+    td.style.paddingBottom = '3px';
     td.innerHTML = st.colClues[c].join('<br>');
+    colThs.push(td);
     trTop.appendChild(td);
   }
   table.appendChild(trTop);
 
+  const rowThs = [];
+  const cellEls = [];
   for (let r = 0; r < st.size; r++) {
+    cellEls[r] = [];
     const tr = document.createElement('tr');
     const th = document.createElement('td');
     th.style.textAlign = 'right';
-    th.style.paddingRight = '6px';
-    th.style.fontSize = '0.72rem';
-    th.style.fontWeight = '800';
+    th.style.paddingRight = '5px';
+    th.style.fontSize = clueFont;
+    th.style.fontWeight = '900';
+    th.style.whiteSpace = 'nowrap';
     th.textContent = st.rowClues[r].join(' ');
+    rowThs.push(th);
     tr.appendChild(th);
 
     for (let c = 0; c < st.size; c++) {
@@ -898,37 +1094,29 @@ function initNonogram(ctrl, wrap, status, reset) {
       td.className = 'tactile-cell';
       td.style.width = cellPx + 'px';
       td.style.height = cellPx + 'px';
-      td.style.border = '1.5px solid var(--border)';
+      td.style.border = '1px solid var(--border)';
+      if ((c + 1) % 5 === 0 && c !== st.size - 1) td.style.borderRight = '2.5px solid var(--text)';
+      if ((r + 1) % 5 === 0 && r !== st.size - 1) td.style.borderBottom = '2.5px solid var(--text)';
       td.style.textAlign = 'center';
       td.style.fontWeight = '900';
-      td.style.fontSize = (cellPx * 0.55) + 'px';
+      td.style.fontSize = Math.floor(cellPx * 0.65) + 'px';
+      td.style.lineHeight = '1';
       td.style.cursor = 'pointer';
-
-      const updateCellUI = () => {
-        const v = st.grid[r][c];
-        td.style.background = v === 1 ? 'var(--primary)' : 'var(--cell-bg)';
-        td.textContent = v === 2 ? '×' : '';
-        td.style.color = 'var(--text-muted)';
-      };
-      updateCellUI();
 
       td.onpointerdown = e => {
         e.preventDefault();
+        st.history.push(st.grid.map(row => [...row]));
         const cur = st.grid[r][c];
-        dragMode = cur === 0 ? 1 : cur === 1 ? 2 : 0;
-        st.grid[r][c] = dragMode;
-        playTick(dragMode === 1 ? 'place' : 'tap');
-        updateCellUI();
-        checkNono();
+        if (st.tool === 'fill') dragMode = cur === 1 ? 0 : 1;
+        else if (st.tool === 'cross') dragMode = cur === 2 ? 0 : 2;
+        else dragMode = cur === 0 ? 1 : cur === 1 ? 2 : 0;
+
+        applyCell(r, c, dragMode);
       };
       td.onpointerenter = () => {
-        if (dragMode !== null) {
-          st.grid[r][c] = dragMode;
-          playTick('tap');
-          updateCellUI();
-          checkNono();
-        }
+        if (dragMode !== null) applyCell(r, c, dragMode);
       };
+      cellEls[r][c] = td;
       tr.appendChild(td);
     }
     table.appendChild(tr);
@@ -936,79 +1124,205 @@ function initNonogram(ctrl, wrap, status, reset) {
   window.onpointerup = () => { dragMode = null; };
   wrap.appendChild(table);
 
+  function applyCell(r, c, val) {
+    if (val === 1 && st.sol[r][c] === 0) {
+      if (st.mode === 'onehit') {
+        showModal('over', t('overTitle'), lang === 'ja' ? '一撃死モード：塗らないマスでした！' : '1-Hit KO: Empty cell!');
+        return;
+      }
+      if (st.mode === 'assist') {
+        playTick('error');
+        st.grid[r][c] = 2;
+        updateAllNonoUI();
+        return;
+      }
+    }
+    st.grid[r][c] = val;
+    playTick(val === 1 ? 'place' : 'tap');
+    updateAllNonoUI();
+    checkNono();
+  }
+
+  function updateAllNonoUI() {
+    for (let r = 0; r < st.size; r++) {
+      let rowMatch = true;
+      for (let c = 0; c < st.size; c++) {
+        const v = st.grid[r][c];
+        const td = cellEls[r][c];
+        td.style.background = v === 1 ? 'var(--primary)' : 'var(--cell-bg)';
+        td.textContent = v === 2 ? '×' : '';
+        td.style.color = 'var(--text-muted)';
+        if ((v === 1 ? 1 : 0) !== st.sol[r][c]) rowMatch = false;
+      }
+      rowThs[r].style.opacity = rowMatch ? '0.35' : '1';
+    }
+    for (let c = 0; c < st.size; c++) {
+      let colMatch = true;
+      for (let r = 0; r < st.size; r++) {
+        if ((st.grid[r][c] === 1 ? 1 : 0) !== st.sol[r][c]) colMatch = false;
+      }
+      colThs[c].style.opacity = colMatch ? '0.35' : '1';
+    }
+  }
+
   function checkNono() {
     for (let r = 0; r < st.size; r++) {
       for (let c = 0; c < st.size; c++) {
-        const filled = st.grid[r][c] === 1 ? 1 : 0;
-        if (filled !== st.sol[r][c]) return;
+        if ((st.grid[r][c] === 1 ? 1 : 0) !== st.sol[r][c]) return;
       }
     }
     showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
   }
+
+  // Bottom tools
+  const toolDefs = [
+    { id: 'auto', label: lang === 'ja' ? '🔄 自動切替' : '🔄 Auto' },
+    { id: 'fill', label: lang === 'ja' ? '🟫 塗り固定' : '🟫 Fill' },
+    { id: 'cross', label: lang === 'ja' ? '❌ バツ固定' : '❌ Mark X' }
+  ];
+  toolDefs.forEach(td => {
+    const b = document.createElement('button');
+    b.className = 'icon-btn' + (st.tool === td.id ? ' active-tool' : '');
+    b.textContent = td.label;
+    b.onclick = () => { st.tool = td.id; playTick('tap'); startCurrentGame(false); };
+    tools.appendChild(b);
+  });
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'icon-btn';
+  undoBtn.textContent = `↩️ ${t('undo')}`;
+  undoBtn.onclick = () => {
+    if (st.history.length) {
+      st.grid = st.history.pop();
+      playTick('tap');
+      updateAllNonoUI();
+    }
+  };
+  tools.appendChild(undoBtn);
+  updateAllNonoUI();
 }
 
-/* GAME 2: CAPYDOKU */
-function initCapydoku(ctrl, wrap, status, reset) {
-  if (reset || !gameState.capydoku) {
-    const N = gameState.capydokuSize || 6;
-    const mode = gameState.capydokuMode || 'strict';
-    let capys = null;
-    while (!capys) {
-      const cols = Array.from({length: N}, (_, i) => i).sort(() => Math.random() - 0.5);
-      let ok = true;
-      for (let r = 0; r < N - 1; r++) {
-        if (Math.abs(cols[r] - cols[r+1]) <= 1) { ok = false; break; }
-      }
-      if (ok) capys = cols;
-    }
-    const reg = Array.from({length: N}, () => Array(N).fill(-1));
-    const queues = [];
-    for (let r = 0; r < N; r++) {
-      reg[r][capys[r]] = r;
-      queues.push([[r, capys[r]]]);
-    }
-    let unassigned = N * N - N;
-    while (unassigned > 0) {
-      const idx = Math.floor(Math.random() * N);
-      const q = queues[idx];
-      if (!q.length) continue;
-      const [cr, cc] = q[Math.floor(Math.random() * q.length)];
-      const dirs = [[1,0],[-1,0],[0,1],[0,-1]].sort(() => Math.random() - 0.5);
-      let expanded = false;
-      for (const [dr, dc] of dirs) {
-        const nr = cr + dr, nc = cc + dc;
-        if (nr >= 0 && nr < N && nc >= 0 && nc < N && reg[nr][nc] === -1) {
-          reg[nr][nc] = idx;
-          q.push([nr, nc]);
-          unassigned--;
-          expanded = true;
-          break;
+/* ==========================================================
+   GAME 2: CAPYDOKU (5x5 ~ 9x9 with 2-Capy mode, Unique Solver, Tap X / Double-tap Capy / Drag X, Strict/Assist/1-Hit)
+========================================================== */
+function generateCapydokuPuzzle(N) {
+  const capysPerGroup = N >= 8 ? 2 : 1;
+  // 1. Place capybaras: capysPerGroup per row & col, no 8-neighbor touching
+  let capys = null;
+  for (let attempt = 0; attempt < 300 && !capys; attempt++) {
+    const grid = Array.from({length: N}, () => Array(N).fill(0));
+    const colCounts = Array(N).fill(0);
+    const list = [];
+
+    function backtrack(r, placedInRow, startCol) {
+      if (r === N) return true;
+      if (placedInRow === capysPerGroup) return backtrack(r + 1, 0, 0);
+      const cols = [];
+      for (let c = startCol; c < N; c++) cols.push(c);
+      cols.sort(() => Math.random() - 0.5);
+      for (const c of cols) {
+        if (colCounts[c] >= capysPerGroup) continue;
+        let adj = false;
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < N && nc >= 0 && nc < N && grid[nr][nc] === 1) adj = true;
+          }
         }
+        if (adj) continue;
+        grid[r][c] = 1;
+        colCounts[c]++;
+        list.push([r, c]);
+        if (backtrack(r, placedInRow + 1, c + 2)) return true;
+        list.pop();
+        colCounts[c]--;
+        grid[r][c] = 0;
       }
-      if (!expanded) {
-        let found = false;
-        for (let r = 0; r < N && !found; r++) {
-          for (let c = 0; c < N && !found; c++) {
-            if (reg[r][c] === idx) {
-              for (const [dr, dc] of dirs) {
-                const nr = r + dr, nc = c + dc;
-                if (nr >= 0 && nr < N && nc >= 0 && nc < N && reg[nr][nc] === -1) {
-                  reg[nr][nc] = idx;
-                  q.push([nr, nc]);
-                  unassigned--;
-                  found = true;
-                  break;
-                }
+      return false;
+    }
+    if (backtrack(0, 0, 0)) capys = list;
+  }
+
+  // 2. Partition into N contiguous regions, each containing exactly capysPerGroup capybaras
+  const reg = Array.from({length: N}, () => Array(N).fill(-1));
+  const queues = Array.from({length: N}, () => []);
+  if (capysPerGroup === 1) {
+    capys.forEach(([r, c], idx) => { reg[r][c] = idx; queues[idx].push([r, c]); });
+  } else {
+    // Pair nearby capybaras into N pairs
+    const used = Array(capys.length).fill(false);
+    let regIdx = 0;
+    for (let i = 0; i < capys.length; i++) {
+      if (used[i]) continue;
+      used[i] = true;
+      let bestJ = -1, bestDist = 999;
+      for (let j = i + 1; j < capys.length; j++) {
+        if (used[j]) continue;
+        const d = Math.abs(capys[i][0] - capys[j][0]) + Math.abs(capys[i][1] - capys[j][1]);
+        if (d < bestDist) { bestDist = d; bestJ = j; }
+      }
+      used[bestJ] = true;
+      const [r1, c1] = capys[i], [r2, c2] = capys[bestJ];
+      reg[r1][c1] = regIdx; reg[r2][c2] = regIdx;
+      queues[regIdx].push([r1, c1], [r2, c2]);
+      regIdx++;
+    }
+  }
+
+  let unassigned = N * N - capys.length;
+  let guard = 0;
+  while (unassigned > 0 && guard < 2000) {
+    guard++;
+    const idx = Math.floor(Math.random() * N);
+    const q = queues[idx];
+    if (!q.length) continue;
+    const [cr, cc] = q[Math.floor(Math.random() * q.length)];
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]].sort(() => Math.random() - 0.5);
+    let expanded = false;
+    for (const [dr, dc] of dirs) {
+      const nr = cr + dr, nc = cc + dc;
+      if (nr >= 0 && nr < N && nc >= 0 && nc < N && reg[nr][nc] === -1) {
+        reg[nr][nc] = idx;
+        q.push([nr, nc]);
+        unassigned--;
+        expanded = true;
+        break;
+      }
+    }
+    if (!expanded) {
+      for (let r = 0; r < N && !expanded; r++) {
+        for (let c = 0; c < N && !expanded; c++) {
+          if (reg[r][c] === idx) {
+            for (const [dr, dc] of dirs) {
+              const nr = r + dr, nc = c + dc;
+              if (nr >= 0 && nr < N && nc >= 0 && nc < N && reg[nr][nc] === -1) {
+                reg[nr][nc] = idx;
+                q.push([nr, nc]);
+                unassigned--;
+                expanded = true;
+                break;
               }
             }
           }
         }
       }
     }
+  }
+  return { N, capysPerGroup, capys, reg };
+}
+
+function initCapydoku(ctrl, wrap, tools, status, reset) {
+  if (reset || !gameState.capydoku) {
+    const N = gameState.capydokuSize || 6;
+    const mode = gameState.capydokuMode || 'strict';
+    const puz = generateCapydokuPuzzle(N);
+    const solSet = new Set(puz.capys.map(([r, c]) => `${r},${c}`));
     gameState.capydoku = {
-      N, reg, capys,
-      board: Array.from({length: N}, () => Array(N).fill(0)),
-      mode
+      ...puz,
+      solSet,
+      board: Array.from({length: N}, () => Array(N).fill(0)), // 0: empty, 1: X, 2: Capy
+      mode,
+      tool: 'auto', // auto (tap X / double Capy) | cross | capy
+      history: []
     };
   }
   const st = gameState.capydoku;
@@ -1016,9 +1330,11 @@ function initCapydoku(ctrl, wrap, status, reset) {
 
   ctrl.innerHTML = `
     <select class="pill-select" id="cdSize">
-      <option value="5" ${st.N===5?'selected':''}>5×5</option>
-      <option value="6" ${st.N===6?'selected':''}>6×6</option>
-      <option value="7" ${st.N===7?'selected':''}>7×7</option>
+      <option value="5" ${st.N===5?'selected':''}>5×5 (1匹)</option>
+      <option value="6" ${st.N===6?'selected':''}>6×6 (1匹)</option>
+      <option value="7" ${st.N===7?'selected':''}>7×7 (1匹)</option>
+      <option value="8" ${st.N===8?'selected':''}>8×8 (2匹)</option>
+      <option value="9" ${st.N===9?'selected':''}>9×9 (2匹)</option>
     </select>
     <select class="pill-select" id="cdMode">
       <option value="strict" ${st.mode==='strict'?'selected':''}>${t('modeStrict')}</option>
@@ -1028,15 +1344,11 @@ function initCapydoku(ctrl, wrap, status, reset) {
     <button class="primary-btn" id="cdNew">${t('newGame')}</button>
   `;
   document.getElementById('cdSize').onchange = e => { gameState.capydokuSize = +e.target.value; startCurrentGame(true); };
-  document.getElementById('cdMode').onchange = e => {
-    gameState.capydokuMode = e.target.value;
-    st.mode = e.target.value;
-    playTick('tap');
-  };
+  document.getElementById('cdMode').onchange = e => { gameState.capydokuMode = e.target.value; st.mode = e.target.value; playTick('tap'); };
   document.getElementById('cdNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
-  const palette = ['#fca5a5', '#93c5fd', '#86efac', '#fde047', '#d8b4fe', '#fdba74', '#5eead4'];
-  const cellPx = Math.floor(296 / st.N);
+  const palette = ['#fca5a5', '#93c5fd', '#86efac', '#fde047', '#d8b4fe', '#fdba74', '#5eead4', '#f9a8d4', '#cbd5e1'];
+  const cellPx = Math.floor(Math.min(window.innerWidth - 44, 340) / st.N);
   const gridEl = document.createElement('div');
   gridEl.style.display = 'grid';
   gridEl.style.gridTemplateColumns = `repeat(${st.N}, ${cellPx}px)`;
@@ -1053,23 +1365,63 @@ function initCapydoku(ctrl, wrap, status, reset) {
       for (let c = 0; c < st.N; c++) {
         const el = cells[r][c];
         const v = st.board[r][c];
-        el.innerHTML = v === 2 ? capySVG('yuzu', cellPx - 8) : v === 1 ? '×' : '';
+        el.innerHTML = v === 2 ? capySVG('yuzu', cellPx - 6) : v === 1 ? '×' : '';
       }
     }
   }
 
   function autoMarkX(r, c) {
-    for (let i = 0; i < st.N; i++) {
-      if (st.board[r][i] === 0) st.board[r][i] = 1;
-      if (st.board[i][c] === 0) st.board[i][c] = 1;
-    }
-    const targetReg = st.reg[r][c];
-    for (let rr = 0; rr < st.N; rr++) {
-      for (let cc = 0; cc < st.N; cc++) {
-        if (st.reg[rr][cc] === targetReg && st.board[rr][cc] === 0) st.board[rr][cc] = 1;
-        if (Math.abs(rr - r) <= 1 && Math.abs(cc - c) <= 1 && st.board[rr][cc] === 0) st.board[rr][cc] = 1;
+    // Only auto-mark when row/col/region reached capysPerGroup, plus 8 neighbors always
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const nr = r + dr, nc = c + dc;
+        if (nr >= 0 && nr < st.N && nc >= 0 && nc < st.N && st.board[nr][nc] === 0) st.board[nr][nc] = 1;
       }
     }
+    let rowCnt = 0, colCnt = 0, regCnt = 0;
+    const targetReg = st.reg[r][c];
+    for (let i = 0; i < st.N; i++) {
+      if (st.board[r][i] === 2) rowCnt++;
+      if (st.board[i][c] === 2) colCnt++;
+    }
+    for (let rr = 0; rr < st.N; rr++) {
+      for (let cc = 0; cc < st.N; cc++) {
+        if (st.reg[rr][cc] === targetReg && st.board[rr][cc] === 2) regCnt++;
+      }
+    }
+    if (rowCnt >= st.capysPerGroup) {
+      for (let i = 0; i < st.N; i++) if (st.board[r][i] === 0) st.board[r][i] = 1;
+    }
+    if (colCnt >= st.capysPerGroup) {
+      for (let i = 0; i < st.N; i++) if (st.board[i][c] === 0) st.board[i][c] = 1;
+    }
+    if (regCnt >= st.capysPerGroup) {
+      for (let rr = 0; rr < st.N; rr++) {
+        for (let cc = 0; cc < st.N; cc++) {
+          if (st.reg[rr][cc] === targetReg && st.board[rr][cc] === 0) st.board[rr][cc] = 1;
+        }
+      }
+    }
+  }
+
+  function placeCapy(r, c) {
+    const isCorrect = st.solSet.has(`${r},${c}`);
+    if (!isCorrect) {
+      if (st.mode === 'onehit') {
+        showModal('over', t('overTitle'), lang === 'ja' ? '一撃死モード：不正解のマスに配置しました！' : '1-Hit KO: Wrong cell!');
+        return;
+      }
+      if (st.mode === 'assist') {
+        playTick('error');
+        status.textContent = lang === 'ja' ? '⚠️ そのマスには置けません！' : '⚠️ Invalid placement!';
+        return;
+      }
+    }
+    st.board[r][c] = 2;
+    playTick('place');
+    if (st.mode === 'assist' && isCorrect) autoMarkX(r, c);
+    renderBoard();
+    validateCapydoku();
   }
 
   function validateCapydoku() {
@@ -1079,23 +1431,29 @@ function initCapydoku(ctrl, wrap, status, reset) {
         if (st.board[r][c] === 2) placed.push([r, c]);
       }
     }
-    if (placed.length !== st.N) return;
-    const rows = new Set(), cols = new Set(), regs = new Set();
+    const expectedTotal = st.N * st.capysPerGroup;
+    if (placed.length !== expectedTotal) return;
+
+    const rowCounts = Array(st.N).fill(0);
+    const colCounts = Array(st.N).fill(0);
+    const regCounts = Array(st.N).fill(0);
     for (let i = 0; i < placed.length; i++) {
       const [r, c] = placed[i];
-      rows.add(r); cols.add(c); regs.add(st.reg[r][c]);
+      rowCounts[r]++; colCounts[c]++; regCounts[st.reg[r][c]]++;
       for (let j = i + 1; j < placed.length; j++) {
-        const [r2, c2] = placed[j];
-        if (Math.abs(r - r2) <= 1 && Math.abs(c - c2) <= 1) {
+        if (Math.abs(r - placed[j][0]) <= 1 && Math.abs(c - placed[j][1]) <= 1) {
           status.textContent = lang === 'ja' ? '⚠️ カピバラ同士が隣り合っています' : '⚠️ Capybaras are touching!';
           return;
         }
       }
     }
-    if (rows.size === st.N && cols.size === st.N && regs.size === st.N) {
+    const ok = rowCounts.every(x => x === st.capysPerGroup) &&
+               colCounts.every(x => x === st.capysPerGroup) &&
+               regCounts.every(x => x === st.capysPerGroup);
+    if (ok) {
       showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
     } else {
-      status.textContent = lang === 'ja' ? '⚠️ 行・列・エリアの重複があります' : '⚠️ Duplicate in row, col, or region';
+      status.textContent = lang === 'ja' ? '⚠️ 行・列・エリアの数が揃っていません' : '⚠️ Row, col, or region count mismatch';
     }
   }
 
@@ -1112,7 +1470,7 @@ function initCapydoku(ctrl, wrap, status, reset) {
       el.style.alignItems = 'center';
       el.style.justifyContent = 'center';
       el.style.fontWeight = '900';
-      el.style.fontSize = '1.25rem';
+      el.style.fontSize = Math.floor(cellPx * 0.52) + 'px';
       el.style.cursor = 'pointer';
 
       const bTop = (r === 0 || st.reg[r][c] !== st.reg[r-1][c]) ? '2.5px solid #3d2c2e' : '1px solid rgba(61,44,46,0.35)';
@@ -1123,27 +1481,31 @@ function initCapydoku(ctrl, wrap, status, reset) {
       el.onpointerdown = e => {
         e.preventDefault();
         status.textContent = '';
+        st.history.push(st.board.map(row => [...row]));
+
+        if (st.tool === 'capy') {
+          if (st.board[r][c] === 2) { st.board[r][c] = 0; playTick('tap'); renderBoard(); }
+          else placeCapy(r, c);
+          return;
+        }
+        if (st.tool === 'cross') {
+          dragAction = st.board[r][c] === 1 ? 0 : 1;
+          st.board[r][c] = dragAction;
+          dragging = true;
+          playTick('tap');
+          renderBoard();
+          return;
+        }
+
+        // Auto mode: single-tap/drag = X, double-tap = Capy
         const now = Date.now();
         const key = `${r},${c}`;
-        const isDouble = (lastTapKey === key && now - lastTapTime < 340);
-        lastTapKey = key;
-        lastTapTime = now;
+        const isDouble = (lastTapKey === key && now - lastTapTime < 350);
+        lastTapKey = key; lastTapTime = now;
 
         if (isDouble) {
-          if (st.mode === 'onehit' && st.capys[r] !== c) {
-            showModal('over', t('overTitle'), lang === 'ja' ? '一撃死モード：不正解のマスに配置しました！' : '1-Hit KO: Wrong cell!');
-            return;
-          }
-          st.board[r][c] = 2;
-          playTick('place');
-          if (st.mode === 'assist') {
-            if (st.capys[r] !== c) {
-              status.textContent = lang === 'ja' ? '⚠️ そこは違うかも！' : '⚠️ Check placement!';
-            } else {
-              autoMarkX(r, c);
-            }
-          }
           dragging = false;
+          placeCapy(r, c);
         } else {
           if (st.board[r][c] === 2) {
             st.board[r][c] = 0;
@@ -1154,9 +1516,8 @@ function initCapydoku(ctrl, wrap, status, reset) {
           }
           playTick('tap');
           dragging = true;
+          renderBoard();
         }
-        renderBoard();
-        validateCapydoku();
       };
 
       el.onpointerenter = () => {
@@ -1174,22 +1535,46 @@ function initCapydoku(ctrl, wrap, status, reset) {
   window.onpointerup = () => { dragging = false; };
   renderBoard();
   wrap.appendChild(gridEl);
-  status.textContent = lang === 'ja' ? 'タップ/なぞりで×・ダブルタップでカピバラ' : 'Tap/drag for X · Double-tap for Capy';
+
+  // Bottom tools
+  const toolDefs = [
+    { id: 'auto', label: lang === 'ja' ? '👆 自動(×/Wタップ)' : '👆 Auto' },
+    { id: 'cross', label: lang === 'ja' ? '❌ バツ' : '❌ X' },
+    { id: 'capy', label: lang === 'ja' ? '🐹 カピ配置' : '🐹 Capy' }
+  ];
+  toolDefs.forEach(td => {
+    const b = document.createElement('button');
+    b.className = 'icon-btn' + (st.tool === td.id ? ' active-tool' : '');
+    b.textContent = td.label;
+    b.onclick = () => { st.tool = td.id; playTick('tap'); startCurrentGame(false); };
+    tools.appendChild(b);
+  });
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'icon-btn';
+  undoBtn.textContent = `↩️ ${t('undo')}`;
+  undoBtn.onclick = () => {
+    if (st.history.length) {
+      st.board = st.history.pop();
+      playTick('tap');
+      renderBoard();
+    }
+  };
+  tools.appendChild(undoBtn);
+
+  status.textContent = lang === 'ja'
+    ? `各行・列・エリアに${st.capysPerGroup}匹ずつ配置（タップ/なぞりで×・ダブルタップでカピ）`
+    : `Place ${st.capysPerGroup} per row, col & region`;
 }
 
-/* GAME 3: SUDOKU */
-function initSudoku(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 3: SUDOKU (Pencil Notes + Same-Digit Highlight + Completed Keypad Dimming + Strict/Assist/1-Hit)
+========================================================== */
+function initSudoku(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.sudoku) {
     const base = [
-      [1,2,3,4,5,6,7,8,9],
-      [4,5,6,7,8,9,1,2,3],
-      [7,8,9,1,2,3,4,5,6],
-      [2,3,4,5,6,7,8,9,1],
-      [5,6,7,8,9,1,2,3,4],
-      [8,9,1,2,3,4,5,6,7],
-      [3,4,5,6,7,8,9,1,2],
-      [6,7,8,9,1,2,3,4,5],
-      [9,1,2,3,4,5,6,7,8]
+      [1,2,3,4,5,6,7,8,9],[4,5,6,7,8,9,1,2,3],[7,8,9,1,2,3,4,5,6],
+      [2,3,4,5,6,7,8,9,1],[5,6,7,8,9,1,2,3,4],[8,9,1,2,3,4,5,6,7],
+      [3,4,5,6,7,8,9,1,2],[6,7,8,9,1,2,3,4,5],[9,1,2,3,4,5,6,7,8]
     ];
     const nums = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
     const sol = base.map(row => row.map(v => nums[v - 1]));
@@ -1210,8 +1595,11 @@ function initSudoku(ctrl, wrap, status, reset) {
       sol,
       fixed: puzzle.map(r => r.map(v => v !== 0)),
       grid: puzzle.map(r => [...r]),
+      notes: Array.from({length: 9}, () => Array.from({length: 9}, () => new Set())),
       sel: [0, 0],
-      mode: gameState.sudokuMode || 'strict'
+      noteMode: false,
+      mode: gameState.sudokuMode || 'strict',
+      history: []
     };
   }
   const st = gameState.sudoku;
@@ -1231,25 +1619,61 @@ function initSudoku(ctrl, wrap, status, reset) {
     <button class="primary-btn" id="sdNew">${t('newGame')}</button>
   `;
   document.getElementById('sdDiff').onchange = e => { gameState.sudokuDiff = e.target.value; startCurrentGame(true); };
-  document.getElementById('sdMode').onchange = e => { gameState.sudokuMode = e.target.value; st.mode = e.target.value; playTick('tap'); };
+  document.getElementById('sdMode').onchange = e => { gameState.sudokuMode = e.target.value; st.mode = e.target.value; playTick('tap'); renderSudoku(); };
   document.getElementById('sdNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
+  const cellPx = Math.floor(Math.min(window.innerWidth - 40, 342) / 9);
   const gridEl = document.createElement('div');
   gridEl.style.display = 'grid';
-  gridEl.style.gridTemplateColumns = 'repeat(9, 32px)';
+  gridEl.style.gridTemplateColumns = `repeat(9, ${cellPx}px)`;
   gridEl.style.border = '2.5px solid var(--text)';
 
   const cellEls = [];
+  const numBtns = [];
+
   function renderSudoku() {
+    const [sr, sc] = st.sel;
+    const selVal = st.grid[sr][sc];
+    const counts = Array(10).fill(0);
+
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 9; c++) {
         const el = cellEls[r][c];
         const v = st.grid[r][c];
-        const isSel = st.sel[0] === r && st.sel[1] === c;
-        el.textContent = v || '';
-        el.style.background = isSel ? 'rgba(213, 137, 54, 0.35)' : st.fixed[r][c] ? 'var(--cell-fixed)' : 'var(--cell-bg)';
-        el.style.color = st.fixed[r][c] ? 'var(--text)' : (st.mode === 'assist' && v && v !== st.sol[r][c]) ? 'var(--danger)' : 'var(--primary-dark)';
+        if (v) counts[v]++;
+        const isSel = sr === r && sc === c;
+        const isPeer = (sr === r || sc === c || (Math.floor(sr/3)===Math.floor(r/3) && Math.floor(sc/3)===Math.floor(c/3)));
+        const isSameNum = selVal !== 0 && v === selVal;
+
+        el.innerHTML = '';
+        if (v !== 0) {
+          el.textContent = v;
+        } else if (st.notes[r][c].size > 0) {
+          const ng = document.createElement('div');
+          ng.style.display = 'grid';
+          ng.style.gridTemplateColumns = 'repeat(3, 1fr)';
+          ng.style.width = '100%';
+          ng.style.height = '100%';
+          ng.style.fontSize = '0.52rem';
+          ng.style.lineHeight = '1';
+          ng.style.color = 'var(--text-muted)';
+          for (let n = 1; n <= 9; n++) {
+            const sp = document.createElement('span');
+            sp.style.display = 'flex';
+            sp.style.alignItems = 'center';
+            sp.style.justifyContent = 'center';
+            sp.textContent = st.notes[r][c].has(n) ? n : '';
+            ng.appendChild(sp);
+          }
+          el.appendChild(ng);
+        }
+
+        el.style.background = isSel ? 'var(--primary)' : isSameNum ? 'var(--highlight)' : isPeer ? 'rgba(128,128,128,0.08)' : st.fixed[r][c] ? 'var(--cell-fixed)' : 'var(--cell-bg)';
+        el.style.color = isSel ? '#fff' : st.fixed[r][c] ? 'var(--text)' : (st.mode === 'assist' && v && v !== st.sol[r][c]) ? 'var(--danger)' : 'var(--primary-dark)';
       }
+    }
+    for (let n = 1; n <= 9; n++) {
+      if (numBtns[n]) numBtns[n].classList.toggle('done-num', counts[n] >= 9);
     }
   }
 
@@ -1257,16 +1681,16 @@ function initSudoku(ctrl, wrap, status, reset) {
     cellEls[r] = [];
     for (let c = 0; c < 9; c++) {
       const el = document.createElement('div');
-      el.style.width = '32px';
-      el.style.height = '32px';
+      el.style.width = cellPx + 'px';
+      el.style.height = cellPx + 'px';
       el.style.display = 'flex';
       el.style.alignItems = 'center';
       el.style.justifyContent = 'center';
-      el.style.fontWeight = '800';
-      el.style.fontSize = '1rem';
+      el.style.fontWeight = '900';
+      el.style.fontSize = '1.05rem';
       el.style.cursor = 'pointer';
-      el.style.borderRight = (c === 2 || c === 5) ? '2px solid var(--text)' : '1px solid var(--border)';
-      el.style.borderBottom = (r === 2 || r === 5) ? '2px solid var(--text)' : '1px solid var(--border)';
+      el.style.borderRight = (c === 2 || c === 5) ? '2.5px solid var(--text)' : '1px solid var(--border)';
+      el.style.borderBottom = (r === 2 || r === 5) ? '2.5px solid var(--text)' : '1px solid var(--border)';
       el.onclick = () => {
         st.sel = [r, c];
         playTick('tap');
@@ -1285,6 +1709,7 @@ function initSudoku(ctrl, wrap, status, reset) {
     b.className = 'num-btn';
     b.textContent = n;
     b.onclick = () => inputDigit(n);
+    numBtns[n] = b;
     pad.appendChild(b);
   }
   const del = document.createElement('button');
@@ -1294,14 +1719,57 @@ function initSudoku(ctrl, wrap, status, reset) {
   pad.appendChild(del);
   wrap.appendChild(pad);
 
+  // Tools: Note mode & Undo
+  const noteBtn = document.createElement('button');
+  noteBtn.className = 'icon-btn' + (st.noteMode ? ' active-tool' : '');
+  noteBtn.textContent = lang === 'ja' ? (st.noteMode ? '✏️ メモON' : '✏️ メモOFF') : (st.noteMode ? '✏️ Notes ON' : '✏️ Notes');
+  noteBtn.onclick = () => { st.noteMode = !st.noteMode; playTick('tap'); startCurrentGame(false); };
+  tools.appendChild(noteBtn);
+
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'icon-btn';
+  undoBtn.textContent = `↩️ ${t('undo')}`;
+  undoBtn.onclick = () => {
+    if (st.history.length) {
+      const prev = st.history.pop();
+      st.grid = prev.grid;
+      st.notes = prev.notes;
+      playTick('tap');
+      renderSudoku();
+    }
+  };
+  tools.appendChild(undoBtn);
+
   function inputDigit(n) {
     const [r, c] = st.sel;
     if (st.fixed[r][c]) return;
+    st.history.push({
+      grid: st.grid.map(row => [...row]),
+      notes: st.notes.map(row => row.map(s => new Set(s)))
+    });
+
+    if (st.noteMode && n !== 0) {
+      if (st.grid[r][c] !== 0) st.grid[r][c] = 0;
+      if (st.notes[r][c].has(n)) st.notes[r][c].delete(n);
+      else st.notes[r][c].add(n);
+      playTick('tap');
+      renderSudoku();
+      return;
+    }
+
     if (n !== 0 && st.mode === 'onehit' && n !== st.sol[r][c]) {
       showModal('over', t('overTitle'), lang === 'ja' ? '一撃死モード：数字が違います！' : '1-Hit KO: Wrong digit!');
       return;
     }
     st.grid[r][c] = n;
+    st.notes[r][c].clear();
+    // Auto-remove note from peers
+    if (n !== 0) {
+      for (let i = 0; i < 9; i++) {
+        st.notes[r][i].delete(n);
+        st.notes[i][c].delete(n);
+      }
+    }
     playTick(n === 0 ? 'tap' : 'place');
     renderSudoku();
 
@@ -1315,13 +1783,19 @@ function initSudoku(ctrl, wrap, status, reset) {
   renderSudoku();
 }
 
-/* GAME 4: CAPY SWEEPER */
-function initSweeper(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 4: CAPY SWEEPER (Easy/Med/Hard, Remaining Counter, Colored Numbers, Flag Toggle & Long Press)
+========================================================== */
+function initSweeper(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.sweep) {
-    const rows = 9, cols = 9, mines = 11;
+    const diff = gameState.sweepDiff || 'easy';
+    const cfg = diff === 'easy' ? { rows: 9, cols: 9, mines: 10 }
+              : diff === 'medium' ? { rows: 12, cols: 12, mines: 20 }
+              : { rows: 15, cols: 15, mines: 35 };
     gameState.sweep = {
-      rows, cols, mines,
-      board: Array.from({length: rows}, () => Array.from({length: cols}, () => ({ mine: false, open: false, flag: false, num: 0 }))),
+      ...cfg,
+      diff,
+      board: Array.from({length: cfg.rows}, () => Array.from({length: cfg.cols}, () => ({ mine: false, open: false, flag: false, num: 0 }))),
       started: false,
       flagMode: false
     };
@@ -1329,15 +1803,22 @@ function initSweeper(ctrl, wrap, status, reset) {
   const st = gameState.sweep;
 
   ctrl.innerHTML = `
-    <button class="icon-btn" id="swFlagToggle">${st.flagMode ? '🚩 旗モードON' : '⛏️ 開くモード'}</button>
+    <select class="pill-select" id="swDiff">
+      <option value="easy" ${st.diff==='easy'?'selected':''}>${t('easy')} (9×9)</option>
+      <option value="medium" ${st.diff==='medium'?'selected':''}>${t('medium')} (12×12)</option>
+      <option value="hard" ${st.diff==='hard'?'selected':''}>${t('hard')} (15×15)</option>
+    </select>
+    <div style="font-weight:900; font-size:0.85rem;">🐊 <span id="swRem">${st.mines}</span></div>
     <button class="primary-btn" id="swNew">${t('newGame')}</button>
   `;
-  document.getElementById('swFlagToggle').onclick = () => {
-    st.flagMode = !st.flagMode;
-    playTick('tap');
-    startCurrentGame(false);
-  };
+  document.getElementById('swDiff').onchange = e => { gameState.sweepDiff = e.target.value; startCurrentGame(true); };
   document.getElementById('swNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
+
+  const flagBtn = document.createElement('button');
+  flagBtn.className = 'icon-btn' + (st.flagMode ? ' active-tool' : '');
+  flagBtn.textContent = st.flagMode ? '🚩 旗モードON' : '⛏️ 開くモード';
+  flagBtn.onclick = () => { st.flagMode = !st.flagMode; playTick('tap'); startCurrentGame(false); };
+  tools.appendChild(flagBtn);
 
   function placeMines(safeR, safeC) {
     let placed = 0;
@@ -1345,10 +1826,7 @@ function initSweeper(ctrl, wrap, status, reset) {
       const r = Math.floor(Math.random() * st.rows);
       const c = Math.floor(Math.random() * st.cols);
       if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
-      if (!st.board[r][c].mine) {
-        st.board[r][c].mine = true;
-        placed++;
-      }
+      if (!st.board[r][c].mine) { st.board[r][c].mine = true; placed++; }
     }
     for (let r = 0; r < st.rows; r++) {
       for (let c = 0; c < st.cols; c++) {
@@ -1379,48 +1857,61 @@ function initSweeper(ctrl, wrap, status, reset) {
     }
   }
 
+  const numColors = ['', '#2563eb', '#16a34a', '#dc2626', '#7c3aed', '#b91c1c', '#0891b2', '#1e293b', '#64748b'];
+  const cellPx = Math.floor(Math.min(window.innerWidth - 44, 345) / st.cols);
   const gridEl = document.createElement('div');
   gridEl.style.display = 'grid';
-  gridEl.style.gridTemplateColumns = `repeat(${st.cols}, 32px)`;
-  gridEl.style.gap = '2px';
+  gridEl.style.gridTemplateColumns = `repeat(${st.cols}, ${cellPx}px)`;
+  gridEl.style.gap = '1.5px';
 
   function renderSweep() {
     gridEl.innerHTML = '';
-    let closedSafe = 0;
+    let closedSafe = 0, flags = 0;
     for (let r = 0; r < st.rows; r++) {
       for (let c = 0; c < st.cols; c++) {
         const cell = st.board[r][c];
         if (!cell.mine && !cell.open) closedSafe++;
+        if (cell.flag) flags++;
+
         const el = document.createElement('div');
         el.className = 'tactile-cell';
-        el.style.width = '32px';
-        el.style.height = '32px';
-        el.style.borderRadius = '6px';
+        el.style.width = cellPx + 'px';
+        el.style.height = cellPx + 'px';
+        el.style.borderRadius = '4px';
         el.style.display = 'flex';
         el.style.alignItems = 'center';
         el.style.justifyContent = 'center';
         el.style.fontWeight = '900';
-        el.style.fontSize = '0.95rem';
+        el.style.fontSize = Math.floor(cellPx * 0.58) + 'px';
         el.style.cursor = 'pointer';
         el.style.background = cell.open ? 'var(--cell-bg)' : 'var(--cell-fixed)';
         el.style.border = '1px solid var(--border)';
 
         if (cell.open) {
-          el.textContent = cell.mine ? '🐊' : (cell.num || '');
+          if (cell.mine) el.textContent = '🐊';
+          else if (cell.num) { el.textContent = cell.num; el.style.color = numColors[cell.num]; }
         } else if (cell.flag) {
           el.textContent = '🚩';
         }
 
-        el.onclick = () => {
+        let pressTimer = null, longPressed = false;
+        el.onpointerdown = e => {
+          e.preventDefault();
+          longPressed = false;
+          pressTimer = setTimeout(() => {
+            longPressed = true;
+            if (!cell.open) { cell.flag = !cell.flag; playTick('tap'); renderSweep(); }
+          }, 320);
+        };
+        el.onpointerup = () => {
+          clearTimeout(pressTimer);
+          if (longPressed) return;
           if (st.flagMode) {
             if (!cell.open) { cell.flag = !cell.flag; playTick('tap'); renderSweep(); }
             return;
           }
           if (cell.flag) return;
-          if (!st.started) {
-            st.started = true;
-            placeMines(r, c);
-          }
+          if (!st.started) { st.started = true; placeMines(r, c); }
           if (cell.mine) {
             cell.open = true;
             renderSweep();
@@ -1431,9 +1922,12 @@ function initSweeper(ctrl, wrap, status, reset) {
           reveal(r, c);
           renderSweep();
         };
+        el.onpointerleave = () => clearTimeout(pressTimer);
         gridEl.appendChild(el);
       }
     }
+    const remEl = document.getElementById('swRem');
+    if (remEl) remEl.textContent = st.mines - flags;
     if (st.started && closedSafe === 0) {
       showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
     }
@@ -1442,14 +1936,18 @@ function initSweeper(ctrl, wrap, status, reset) {
   wrap.appendChild(gridEl);
 }
 
-/* GAME 5: CAPY 2048 */
-function init2048(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 5: CAPY 2048 (Smooth Slide + Fast Mode + Undo + GameOver + Endless)
+========================================================== */
+function init2048(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.g2048) {
     gameState.g2048 = {
       fast: gameState.g2048Fast || false,
       tiles: [],
       nextId: 1,
-      score: 0
+      score: 0,
+      won2048: false,
+      history: []
     };
     spawnTile(true);
     spawnTile(true);
@@ -1464,11 +1962,22 @@ function init2048(ctrl, wrap, status, reset) {
     <div style="font-weight:900; font-size:0.9rem;">SCORE: <span id="g2Score">${st.score}</span></div>
     <button class="primary-btn" id="g2New">${t('newGame')}</button>
   `;
-  document.getElementById('g2Mode').onchange = e => {
-    gameState.g2048Fast = e.target.value === 'fast';
-    startCurrentGame(true);
-  };
+  document.getElementById('g2Mode').onchange = e => { gameState.g2048Fast = e.target.value === 'fast'; startCurrentGame(true); };
   document.getElementById('g2New').onclick = () => { playTick('tap'); startCurrentGame(true); };
+
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'icon-btn';
+  undoBtn.textContent = `↩️ ${t('undo')}`;
+  undoBtn.onclick = () => {
+    if (st.history.length) {
+      const prev = st.history.pop();
+      st.tiles = prev.tiles;
+      st.score = prev.score;
+      playTick('tap');
+      renderTiles();
+    }
+  };
+  tools.appendChild(undoBtn);
 
   const container = document.createElement('div');
   container.className = 'g2048-container';
@@ -1508,13 +2017,13 @@ function init2048(ctrl, wrap, status, reset) {
   }
 
   function tileArt(val) {
-    if (val <= 2) return capySVG('leaf', 28);
-    if (val <= 4) return capySVG('yuzu', 28);
-    if (val <= 16) return capySVG('tub', 28);
-    if (val <= 64) return capySVG('onsen', 28);
-    if (val <= 256) return capySVG('dango', 28);
-    if (val <= 1024) return capySVG('crown', 28);
-    return capySVG('god', 30);
+    if (val <= 2) return capySVG('leaf', 30);
+    if (val <= 4) return capySVG('yuzu', 30);
+    if (val <= 16) return capySVG('normal', 30);
+    if (val <= 64) return capySVG('onsen', 30);
+    if (val <= 256) return capySVG('dango', 30);
+    if (val <= 1024) return capySVG('crown', 30);
+    return capySVG('god', 32);
   }
 
   function tileColor(val) {
@@ -1526,8 +2035,22 @@ function init2048(ctrl, wrap, status, reset) {
     return map[val] || '#facc15';
   }
 
+  function canMoveAny() {
+    if (st.tiles.length < 16) return true;
+    const grid = Array.from({length: 4}, () => Array(4).fill(0));
+    st.tiles.forEach(t => { grid[t.r][t.c] = t.val; });
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        if (r < 3 && grid[r][c] === grid[r+1][c]) return true;
+        if (c < 3 && grid[r][c] === grid[r][c+1]) return true;
+      }
+    }
+    return false;
+  }
+
   function renderTiles() {
-    document.getElementById('g2Score').textContent = st.score;
+    const scEl = document.getElementById('g2Score');
+    if (scEl) scEl.textContent = st.score;
     const activeIds = new Set(st.tiles.map(t => String(t.id)));
     Array.from(tileLayer.children).forEach(el => {
       if (!activeIds.has(el.dataset.id)) el.remove();
@@ -1547,14 +2070,15 @@ function init2048(ctrl, wrap, status, reset) {
       el.style.background = tileColor(t.val);
       el.style.color = t.val >= 16 && t.val <= 64 ? '#fff' : '#3d2c2e';
       el.style.transform = `translate(${t.c * 76}px, ${t.r * 76}px)`;
-      el.innerHTML = `${tileArt(t.val)}<span style="font-size:0.85rem; line-height:1;">${t.val}</span>`;
+      el.innerHTML = `${tileArt(t.val)}<span style="font-size:0.84rem; line-height:1;">${t.val}</span>`;
       t.isNew = false;
       t.merged = false;
     });
   }
 
   function move(dir) {
-    let moved = false;
+    const snap = { tiles: st.tiles.map(t => ({...t})), score: st.score };
+    let moved = false, hit2048 = false;
     const vectors = [[-1,0], [0,1], [1,0], [0,-1]];
     const [dr, dc] = vectors[dir];
     const order = [0, 1, 2, 3];
@@ -1582,9 +2106,7 @@ function init2048(ctrl, wrap, status, reset) {
             target.merged = true;
             st.score += target.val;
             moved = true;
-            if (target.val === 2048) {
-              setTimeout(() => showModal('clear', t('clearTitle'), `2048達成！ Score: ${st.score}`), 260);
-            }
+            if (target.val === 2048 && !st.won2048) { st.won2048 = true; hit2048 = true; }
             nr = null;
             break;
           } else {
@@ -1595,8 +2117,7 @@ function init2048(ctrl, wrap, status, reset) {
           if (nr !== r || nc !== c) {
             grid[r][c] = null;
             grid[nr][nc] = tile;
-            tile.r = nr;
-            tile.c = nc;
+            tile.r = nr; tile.c = nc;
             moved = true;
           }
           survivors.push(tile);
@@ -1605,13 +2126,23 @@ function init2048(ctrl, wrap, status, reset) {
     }
 
     if (moved) {
+      st.history.push(snap);
+      if (st.history.length > 20) st.history.shift();
       st.tiles = survivors;
       playTick('place');
       renderTiles();
       setTimeout(() => {
         spawnTile(false);
         renderTiles();
-      }, 110);
+        if (hit2048) {
+          showModal('clear', t('clearTitle'), `神カピバラ降臨！ Score: ${st.score}`, true, {
+            label: t('continueBtn'),
+            onClick: () => {}
+          });
+        } else if (!canMoveAny()) {
+          showModal('over', t('overTitle'), `Score: ${st.score}`);
+        }
+      }, 115);
     }
   }
 
@@ -1626,40 +2157,58 @@ function init2048(ctrl, wrap, status, reset) {
   renderTiles();
 }
 
-/* GAME 6: CAPY LINK */
-function initCapylink(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 6: CAPY LINK (SVG Pipes + Size Switching Fixed + Diverse Full-Board Paths)
+========================================================== */
+function initCapylink(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.link) {
     const N = gameState.linkSize || 5;
-    const path = [];
-    for (let r = 0; r < N; r++) {
-      if (r % 2 === 0) {
-        for (let c = 0; c < N; c++) path.push([r, c]);
-      } else {
-        for (let c = N - 1; c >= 0; c--) path.push([r, c]);
+    // Generate full-board Hamiltonian path with random start & randomized turns
+    let fullPath = null;
+    for (let attempt = 0; attempt < 80 && !fullPath; attempt++) {
+      const vis = Array.from({length: N}, () => Array(N).fill(false));
+      const p = [];
+      function dfs(r, c) {
+        vis[r][c] = true;
+        p.push([r, c]);
+        if (p.length === N * N) return true;
+        const dirs = [[1,0],[-1,0],[0,1],[0,-1]].sort(() => Math.random() - 0.5);
+        for (const [dr, dc] of dirs) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= 0 && nr < N && nc >= 0 && nc < N && !vis[nr][nc]) {
+            if (dfs(nr, nc)) return true;
+          }
+        }
+        vis[r][c] = false;
+        p.pop();
+        return false;
+      }
+      if (dfs(Math.floor(Math.random()*N), Math.floor(Math.random()*N))) fullPath = p;
+    }
+    if (!fullPath) {
+      fullPath = [];
+      for (let r = 0; r < N; r++) {
+        if (r % 2 === 0) for (let c = 0; c < N; c++) fullPath.push([r, c]);
+        else for (let c = N - 1; c >= 0; c--) fullPath.push([r, c]);
       }
     }
+
     const segments = [];
     let idx = 0;
-    while (idx < path.length) {
-      const rem = path.length - idx;
-      if (rem <= 6) {
-        segments.push(path.slice(idx));
-        break;
-      }
-      const len = 3 + Math.floor(Math.random() * 3);
-      segments.push(path.slice(idx, idx + len));
+    while (idx < fullPath.length) {
+      const rem = fullPath.length - idx;
+      if (rem <= 6) { segments.push(fullPath.slice(idx)); break; }
+      const len = 3 + Math.floor(Math.random() * 4);
+      segments.push(fullPath.slice(idx, idx + len));
       idx += len;
     }
     const endpoints = Array.from({length: N}, () => Array(N).fill(-1));
-    segments.forEach((seg, colorId) => {
-      const [r1, c1] = seg[0];
-      const [r2, c2] = seg[seg.length - 1];
-      endpoints[r1][c1] = colorId;
-      endpoints[r2][c2] = colorId;
+    segments.forEach((seg, cid) => {
+      endpoints[seg[0][0]][seg[0][1]] = cid;
+      endpoints[seg[seg.length-1][0]][seg[seg.length-1][1]] = cid;
     });
     gameState.link = {
-      N,
-      endpoints,
+      N, endpoints,
       paths: segments.map(() => []),
       activeColor: null
     };
@@ -1674,26 +2223,52 @@ function initCapylink(ctrl, wrap, status, reset) {
     </select>
     <button class="primary-btn" id="lkNew">${t('newGame')}</button>
   `;
-  document.getElementById('lkSize').onchange = e => {
-    gameState.linkSize = +e.target.value;
-    st.activeColor = null;
-    startCurrentGame(true);
-  };
+  document.getElementById('lkSize').onchange = e => { gameState.linkSize = +e.target.value; startCurrentGame(true); };
   document.getElementById('lkNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
   const colors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#6366f1'];
-  const cellPx = Math.floor(295 / st.N);
+  const cellPx = Math.floor(Math.min(window.innerWidth - 44, 320) / st.N);
+  const boardPx = cellPx * st.N;
+
+  const box = document.createElement('div');
+  box.style.position = 'relative';
+  box.style.width = boardPx + 'px';
+  box.style.height = boardPx + 'px';
+  box.style.border = '2.5px solid var(--border)';
+  box.style.borderRadius = '12px';
+  box.style.overflow = 'hidden';
+
   const gridEl = document.createElement('div');
   gridEl.style.display = 'grid';
   gridEl.style.gridTemplateColumns = `repeat(${st.N}, ${cellPx}px)`;
-  gridEl.style.border = '2px solid var(--border)';
-  gridEl.style.borderRadius = '10px';
-  gridEl.style.overflow = 'hidden';
+  gridEl.style.width = '100%';
+  gridEl.style.height = '100%';
+
+  const pipeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  pipeSvg.setAttribute('width', boardPx);
+  pipeSvg.setAttribute('height', boardPx);
+  pipeSvg.style.position = 'absolute';
+  pipeSvg.style.inset = '0';
+  pipeSvg.style.pointerEvents = 'none';
 
   const cellEls = [];
   function renderLink() {
+    pipeSvg.innerHTML = '';
     const owner = Array.from({length: st.N}, () => Array(st.N).fill(-1));
-    st.paths.forEach((p, cid) => p.forEach(([r, c]) => { owner[r][c] = cid; }));
+    st.paths.forEach((p, cid) => {
+      p.forEach(([r, c]) => { owner[r][c] = cid; });
+      if (p.length >= 2) {
+        const pts = p.map(([r, c]) => `${c * cellPx + cellPx/2},${r * cellPx + cellPx/2}`).join(' ');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        poly.setAttribute('points', pts);
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', colors[cid % colors.length]);
+        poly.setAttribute('stroke-width', Math.floor(cellPx * 0.34));
+        poly.setAttribute('stroke-linecap', 'round');
+        poly.setAttribute('stroke-linejoin', 'round');
+        pipeSvg.appendChild(poly);
+      }
+    });
 
     for (let r = 0; r < st.N; r++) {
       for (let c = 0; c < st.N; c++) {
@@ -1701,17 +2276,18 @@ function initCapylink(ctrl, wrap, status, reset) {
         const ep = st.endpoints[r][c];
         const ow = owner[r][c];
         el.innerHTML = '';
-        el.style.background = ow !== -1 ? colors[ow % colors.length] + '55' : 'var(--cell-bg)';
+        el.style.background = ow !== -1 ? colors[ow % colors.length] + '26' : 'var(--cell-bg)';
         if (ep !== -1) {
           const dot = document.createElement('div');
-          dot.style.width = (cellPx - 12) + 'px';
-          dot.style.height = (cellPx - 12) + 'px';
+          dot.style.width = (cellPx - 10) + 'px';
+          dot.style.height = (cellPx - 10) + 'px';
           dot.style.borderRadius = '50%';
           dot.style.background = colors[ep % colors.length];
           dot.style.display = 'flex';
           dot.style.alignItems = 'center';
           dot.style.justifyContent = 'center';
-          dot.innerHTML = capySVG('yuzu', cellPx - 18);
+          dot.style.zIndex = '2';
+          dot.innerHTML = capySVG('yuzu', cellPx - 16);
           el.appendChild(dot);
         }
       }
@@ -1756,13 +2332,12 @@ function initCapylink(ctrl, wrap, status, reset) {
           renderLink();
         }
       };
-
       cellEls[r][c] = el;
       gridEl.appendChild(el);
     }
   }
 
-  gridEl.onpointermove = e => {
+  box.onpointermove = e => {
     if (st.activeColor === null) return;
     const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-r]');
     if (!target) return;
@@ -1787,9 +2362,7 @@ function initCapylink(ctrl, wrap, status, reset) {
     if (ep !== -1 && ep !== st.activeColor) return;
     if (curPath.some(([pr, pc]) => pr === r && pc === c)) return;
     st.paths.forEach((p, cid) => {
-      if (cid !== st.activeColor && p.some(([pr, pc]) => pr === r && pc === c)) {
-        st.paths[cid] = [];
-      }
+      if (cid !== st.activeColor && p.some(([pr, pc]) => pr === r && pc === c)) st.paths[cid] = [];
     });
 
     curPath.push([r, c]);
@@ -1800,14 +2373,18 @@ function initCapylink(ctrl, wrap, status, reset) {
       checkLinkWin();
     }
   };
-  gridEl.onpointerup = () => { st.activeColor = null; checkLinkWin(); };
+  box.onpointerup = () => { st.activeColor = null; checkLinkWin(); };
 
+  box.appendChild(gridEl);
+  box.appendChild(pipeSvg);
+  wrap.appendChild(box);
   renderLink();
-  wrap.appendChild(gridEl);
 }
 
-/* GAME 7: ONSEN LIGHTS OUT */
-function initLights(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 7: ONSEN LIGHTS OUT (All Onsen Capybaras lit = Clear + Cold Tub SVG + Moves)
+========================================================== */
+function initLights(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.lights) {
     const N = gameState.lightsSize || 4;
     const board = Array.from({length: N}, () => Array(N).fill(true));
@@ -1818,11 +2395,9 @@ function initLights(ctrl, wrap, status, reset) {
       });
     };
     const steps = N === 3 ? 4 : N === 4 ? 6 : 8;
-    for (let i = 0; i < steps; i++) {
-      toggle(Math.floor(Math.random()*N), Math.floor(Math.random()*N));
-    }
+    for (let i = 0; i < steps; i++) toggle(Math.floor(Math.random()*N), Math.floor(Math.random()*N));
     if (board.every(row => row.every(v => v))) toggle(0, 0);
-    gameState.lights = { N, board };
+    gameState.lights = { N, board, moves: 0 };
   }
   const st = gameState.lights;
 
@@ -1832,12 +2407,13 @@ function initLights(ctrl, wrap, status, reset) {
       <option value="4" ${st.N===4?'selected':''}>4×4</option>
       <option value="5" ${st.N===5?'selected':''}>5×5</option>
     </select>
+    <div style="font-weight:900; font-size:0.85rem;">MOVES: <span id="ltMoves">${st.moves}</span></div>
     <button class="primary-btn" id="ltNew">${t('newGame')}</button>
   `;
   document.getElementById('ltSize').onchange = e => { gameState.lightsSize = +e.target.value; startCurrentGame(true); };
   document.getElementById('ltNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
-  const cellPx = Math.floor(280 / st.N);
+  const cellPx = Math.floor(290 / st.N);
   const gridEl = document.createElement('div');
   gridEl.style.display = 'grid';
   gridEl.style.gridTemplateColumns = `repeat(${st.N}, ${cellPx}px)`;
@@ -1845,6 +2421,8 @@ function initLights(ctrl, wrap, status, reset) {
 
   function renderLights() {
     gridEl.innerHTML = '';
+    const mv = document.getElementById('ltMoves');
+    if (mv) mv.textContent = st.moves;
     for (let r = 0; r < st.N; r++) {
       for (let c = 0; c < st.N; c++) {
         const on = st.board[r][c];
@@ -1856,13 +2434,13 @@ function initLights(ctrl, wrap, status, reset) {
         el.style.display = 'flex';
         el.style.alignItems = 'center';
         el.style.justifyContent = 'center';
-        el.style.fontSize = '1.8rem';
         el.style.cursor = 'pointer';
         el.style.background = on ? '#fed7aa' : 'var(--surface-2)';
         el.style.border = on ? '2.5px solid #ea580c' : '2px solid var(--border)';
-        el.innerHTML = on ? capySVG('onsen', cellPx - 14) : '💤';
+        el.innerHTML = on ? capySVG('onsen', cellPx - 12) : capySVG('cold_tub', cellPx - 16);
 
         el.onclick = () => {
+          st.moves++;
           [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
             const nr = r + dr, nc = c + dc;
             if (nr >= 0 && nr < st.N && nc >= 0 && nc < st.N) st.board[nr][nc] = !st.board[nr][nc];
@@ -1870,7 +2448,7 @@ function initLights(ctrl, wrap, status, reset) {
           playTick('place');
           renderLights();
           if (st.board.every(row => row.every(v => v))) {
-            showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
+            showModal('clear', t('clearTitle'), `Moves: ${st.moves} · Time: ${document.getElementById('timerDisplay').textContent}`);
           }
         };
         gridEl.appendChild(el);
@@ -1879,11 +2457,13 @@ function initLights(ctrl, wrap, status, reset) {
   }
   renderLights();
   wrap.appendChild(gridEl);
-  status.textContent = lang === 'ja' ? 'すべてのマスに温泉カピバラを灯そう！' : 'Light up Onsen Capybaras on all tiles!';
+  status.textContent = lang === 'ja' ? 'すべての木桶に温泉カピバラを灯そう！' : 'Fill all tubs with Onsen Capybaras!';
 }
 
-/* GAME 8: CAPY LOOP (SLITHERLINK) */
-function initSlither(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 8: CAPY LOOP (SLITHERLINK)
+========================================================== */
+function initSlither(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.slither) {
     const N = gameState.slitherSize || 4;
     const inside = Array.from({length: N}, () => Array(N).fill(false));
@@ -1897,7 +2477,6 @@ function initSlither(ctrl, wrap, status, reset) {
       inside[r][c] = !prev;
       if (!isValidSimpleRegion(inside, N)) inside[r][c] = prev;
     }
-
     const clues = Array.from({length: N}, () => Array(N).fill(null));
     for (let r = 0; r < N; r++) {
       for (let c = 0; c < N; c++) {
@@ -1906,12 +2485,11 @@ function initSlither(ctrl, wrap, status, reset) {
         if ((r === N-1 ? false : inside[r+1][c]) !== inside[r][c]) edges++;
         if ((c === 0 ? false : inside[r][c-1]) !== inside[r][c]) edges++;
         if ((c === N-1 ? false : inside[r][c+1]) !== inside[r][c]) edges++;
-        if (Math.random() < 0.65) clues[r][c] = edges;
+        if (Math.random() < 0.68) clues[r][c] = edges;
       }
     }
     gameState.slither = {
-      N,
-      clues,
+      N, clues,
       hEdges: Array.from({length: N + 1}, () => Array(N).fill(0)),
       vEdges: Array.from({length: N}, () => Array(N + 1).fill(0))
     };
@@ -1920,35 +2498,25 @@ function initSlither(ctrl, wrap, status, reset) {
 
   function isValidSimpleRegion(grid, N) {
     let inCount = 0, start = null;
-    for (let r = 0; r < N; r++) {
-      for (let c = 0; c < N; c++) {
-        if (grid[r][c]) { inCount++; start = [r, c]; }
-      }
-    }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (grid[r][c]) { inCount++; start = [r, c]; }
     if (inCount === 0 || inCount === N * N) return false;
     const vis = Array.from({length: N}, () => Array(N).fill(false));
-    const q = [start];
-    vis[start[0]][start[1]] = true;
+    const q = [start]; vis[start[0]][start[1]] = true;
     let seen = 0;
     while (q.length) {
-      const [r, c] = q.shift();
-      seen++;
+      const [r, c] = q.shift(); seen++;
       [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
         const nr = r + dr, nc = c + dc;
-        if (nr >= 0 && nr < N && nc >= 0 && nc < N && grid[nr][nc] && !vis[nr][nc]) {
-          vis[nr][nc] = true; q.push([nr, nc]);
-        }
+        if (nr >= 0 && nr < N && nc >= 0 && nc < N && grid[nr][nc] && !vis[nr][nc]) { vis[nr][nc] = true; q.push([nr, nc]); }
       });
     }
     if (seen !== inCount) return false;
     const P = N + 2;
     const outVis = Array.from({length: P}, () => Array(P).fill(false));
-    const oq = [[0, 0]];
-    outVis[0][0] = true;
+    const oq = [[0, 0]]; outVis[0][0] = true;
     let outSeen = 0;
     while (oq.length) {
-      const [r, c] = oq.shift();
-      outSeen++;
+      const [r, c] = oq.shift(); outSeen++;
       [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr, dc]) => {
         const nr = r + dr, nc = c + dc;
         if (nr >= 0 && nr < P && nc >= 0 && nc < P && !outVis[nr][nc]) {
@@ -1971,26 +2539,27 @@ function initSlither(ctrl, wrap, status, reset) {
   document.getElementById('slSize').onchange = e => { gameState.slitherSize = +e.target.value; startCurrentGame(true); };
   document.getElementById('slNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
-  const step = Math.floor(270 / st.N);
-  const svgSize = step * st.N + 36;
-  const pad = 18;
+  const step = Math.floor(276 / st.N);
+  const pad = 20;
+  const svgSize = step * st.N + pad * 2;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('width', svgSize);
   svg.setAttribute('height', svgSize);
-  svg.style.touchAction = 'none';
 
   function renderSlither() {
     svg.innerHTML = '';
     for (let r = 0; r < st.N; r++) {
       for (let c = 0; c < st.N; c++) {
         if (st.clues[r][c] !== null) {
+          const cnt = (st.hEdges[r][c] === 1 ? 1 : 0) + (st.hEdges[r+1][c] === 1 ? 1 : 0) +
+                      (st.vEdges[r][c] === 1 ? 1 : 0) + (st.vEdges[r][c+1] === 1 ? 1 : 0);
           const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           txt.setAttribute('x', pad + c * step + step / 2);
           txt.setAttribute('y', pad + r * step + step / 2 + 6);
           txt.setAttribute('text-anchor', 'middle');
-          txt.setAttribute('font-size', Math.floor(step * 0.44));
+          txt.setAttribute('font-size', Math.floor(step * 0.45));
           txt.setAttribute('font-weight', '900');
-          txt.setAttribute('fill', 'currentColor');
+          txt.setAttribute('fill', cnt === st.clues[r][c] ? 'var(--accent)' : 'currentColor');
           txt.textContent = st.clues[r][c];
           svg.appendChild(txt);
         }
@@ -2004,23 +2573,23 @@ function initSlither(ctrl, wrap, status, reset) {
         line.setAttribute('x1', x1); line.setAttribute('y1', y1);
         line.setAttribute('x2', x2); line.setAttribute('y2', y1);
         line.setAttribute('stroke', val === 1 ? 'var(--primary)' : 'var(--border)');
-        line.setAttribute('stroke-width', val === 1 ? '5' : '2');
+        line.setAttribute('stroke-width', val === 1 ? '6' : '2');
         line.setAttribute('stroke-dasharray', val === 1 ? 'none' : '3,3');
         line.setAttribute('stroke-linecap', 'round');
         svg.appendChild(line);
 
         if (val === 2) {
-          const mx = (x1 + x2) / 2;
           const xt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          xt.setAttribute('x', mx); xt.setAttribute('y', y1 + 4);
-          xt.setAttribute('text-anchor', 'middle'); xt.setAttribute('font-size', '13');
-          xt.setAttribute('fill', 'var(--danger)'); xt.textContent = '×';
+          xt.setAttribute('x', (x1 + x2) / 2); xt.setAttribute('y', y1 + 4);
+          xt.setAttribute('text-anchor', 'middle'); xt.setAttribute('font-size', '14');
+          xt.setAttribute('font-weight', '900'); xt.setAttribute('fill', 'var(--danger)');
+          xt.textContent = '×';
           svg.appendChild(xt);
         }
 
         const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        hit.setAttribute('x', x1 + 6); hit.setAttribute('y', y1 - 12);
-        hit.setAttribute('width', step - 12); hit.setAttribute('height', 24);
+        hit.setAttribute('x', x1 + 6); hit.setAttribute('y', y1 - 14);
+        hit.setAttribute('width', step - 12); hit.setAttribute('height', 28);
         hit.setAttribute('fill', 'transparent');
         hit.style.cursor = 'pointer';
         hit.onclick = () => {
@@ -2040,23 +2609,23 @@ function initSlither(ctrl, wrap, status, reset) {
         line.setAttribute('x1', x1); line.setAttribute('y1', y1);
         line.setAttribute('x2', x1); line.setAttribute('y2', y2);
         line.setAttribute('stroke', val === 1 ? 'var(--primary)' : 'var(--border)');
-        line.setAttribute('stroke-width', val === 1 ? '5' : '2');
+        line.setAttribute('stroke-width', val === 1 ? '6' : '2');
         line.setAttribute('stroke-dasharray', val === 1 ? 'none' : '3,3');
         line.setAttribute('stroke-linecap', 'round');
         svg.appendChild(line);
 
         if (val === 2) {
-          const my = (y1 + y2) / 2;
           const xt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-          xt.setAttribute('x', x1); xt.setAttribute('y', my + 4);
-          xt.setAttribute('text-anchor', 'middle'); xt.setAttribute('font-size', '13');
-          xt.setAttribute('fill', 'var(--danger)'); xt.textContent = '×';
+          xt.setAttribute('x', x1); xt.setAttribute('y', (y1 + y2) / 2 + 4);
+          xt.setAttribute('text-anchor', 'middle'); xt.setAttribute('font-size', '14');
+          xt.setAttribute('font-weight', '900'); xt.setAttribute('fill', 'var(--danger)');
+          xt.textContent = '×';
           svg.appendChild(xt);
         }
 
         const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-        hit.setAttribute('x', x1 - 12); hit.setAttribute('y', y1 + 6);
-        hit.setAttribute('width', 24); hit.setAttribute('height', step - 12);
+        hit.setAttribute('x', x1 - 14); hit.setAttribute('y', y1 + 6);
+        hit.setAttribute('width', 28); hit.setAttribute('height', step - 12);
         hit.setAttribute('fill', 'transparent');
         hit.style.cursor = 'pointer';
         hit.onclick = () => {
@@ -2073,7 +2642,7 @@ function initSlither(ctrl, wrap, status, reset) {
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dot.setAttribute('cx', pad + c * step);
         dot.setAttribute('cy', pad + r * step);
-        dot.setAttribute('r', '3.5');
+        dot.setAttribute('r', '4');
         dot.setAttribute('fill', 'currentColor');
         svg.appendChild(dot);
       }
@@ -2097,40 +2666,29 @@ function initSlither(ctrl, wrap, status, reset) {
       adj.get(u).push(v);
       adj.get(v).push(u);
     };
-    for (let r = 0; r <= st.N; r++) {
-      for (let c = 0; c < st.N; c++) {
-        if (st.hEdges[r][c] === 1) addEdge(`${r},${c}`, `${r},${c+1}`);
-      }
-    }
-    for (let r = 0; r < st.N; r++) {
-      for (let c = 0; c <= st.N; c++) {
-        if (st.vEdges[r][c] === 1) addEdge(`${r},${c}`, `${r+1},${c}`);
-      }
-    }
+    for (let r = 0; r <= st.N; r++) for (let c = 0; c < st.N; c++) if (st.hEdges[r][c] === 1) addEdge(`${r},${c}`, `${r},${c+1}`);
+    for (let r = 0; r < st.N; r++) for (let c = 0; c <= st.N; c++) if (st.vEdges[r][c] === 1) addEdge(`${r},${c}`, `${r+1},${c}`);
     if (adj.size === 0) return;
-    for (const neighbors of adj.values()) {
-      if (neighbors.length !== 2) return;
-    }
+    for (const neighbors of adj.values()) if (neighbors.length !== 2) return;
     const start = adj.keys().next().value;
     const vis = new Set([start]);
     const q = [start];
     while (q.length) {
       const cur = q.shift();
-      for (const nxt of adj.get(cur)) {
-        if (!vis.has(nxt)) { vis.add(nxt); q.push(nxt); }
-      }
+      for (const nxt of adj.get(cur)) if (!vis.has(nxt)) { vis.add(nxt); q.push(nxt); }
     }
     if (vis.size === adj.size) {
       showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
     }
   }
-
   renderSlither();
   wrap.appendChild(svg);
 }
 
-/* GAME 9: CAPY TENTS */
-function initTents(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 9: CAPY TENTS (Hand-drawn Tree SVG + Row/Col Completion Highlight + Tap X / Double Capy / Drag / Undo)
+========================================================== */
+function initTents(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.tents) {
     const N = gameState.tentsSize || 6;
     const targetTents = N === 6 ? 7 : N === 7 ? 9 : 12;
@@ -2138,7 +2696,7 @@ function initTents(ctrl, wrap, status, reset) {
     while (tents.length < targetTents) {
       tents = []; trees = [];
       const grid = Array.from({length: N}, () => Array(N).fill(0));
-      for (let tries = 0; tries < 200 && tents.length < targetTents; tries++) {
+      for (let tries = 0; tries < 250 && tents.length < targetTents; tries++) {
         const r = Math.floor(Math.random() * N);
         const c = Math.floor(Math.random() * N);
         if (grid[r][c] !== 0) continue;
@@ -2154,10 +2712,8 @@ function initTents(ctrl, wrap, status, reset) {
         for (const [dr, dc] of dirs) {
           const tr = r + dr, tc = c + dc;
           if (tr >= 0 && tr < N && tc >= 0 && tc < N && grid[tr][tc] === 0) {
-            grid[r][c] = 1;
-            grid[tr][tc] = 2;
-            tents.push([r, c]);
-            trees.push([tr, tc]);
+            grid[r][c] = 1; grid[tr][tc] = 2;
+            tents.push([r, c]); trees.push([tr, tc]);
             break;
           }
         }
@@ -2169,7 +2725,8 @@ function initTents(ctrl, wrap, status, reset) {
     const treeSet = new Set(trees.map(([r, c]) => `${r},${c}`));
     gameState.tents = {
       N, treeSet, rowCounts, colCounts,
-      board: Array.from({length: N}, () => Array(N).fill(0))
+      board: Array.from({length: N}, () => Array(N).fill(0)),
+      history: []
     };
   }
   const st = gameState.tents;
@@ -2185,11 +2742,20 @@ function initTents(ctrl, wrap, status, reset) {
   document.getElementById('tnSize').onchange = e => { gameState.tentsSize = +e.target.value; startCurrentGame(true); };
   document.getElementById('tnNew').onclick = () => { playTick('tap'); startCurrentGame(true); };
 
-  const cellPx = Math.floor(276 / (st.N + 1));
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'icon-btn';
+  undoBtn.textContent = `↩️ ${t('undo')}`;
+  undoBtn.onclick = () => {
+    if (st.history.length) { st.board = st.history.pop(); playTick('tap'); renderTents(); }
+  };
+  tools.appendChild(undoBtn);
+
+  const cellPx = Math.floor(Math.min(window.innerWidth - 44, 310) / (st.N + 1));
   const table = document.createElement('table');
   table.style.borderCollapse = 'collapse';
   let lastTapKey = '', lastTapTime = 0, dragging = false, dragAction = null;
 
+  const colThs = [];
   const trTop = document.createElement('tr');
   trTop.appendChild(document.createElement('td'));
   for (let c = 0; c < st.N; c++) {
@@ -2199,24 +2765,34 @@ function initTents(ctrl, wrap, status, reset) {
     td.style.fontSize = '0.9rem';
     td.style.paddingBottom = '4px';
     td.textContent = st.colCounts[c];
+    colThs.push(td);
     trTop.appendChild(td);
   }
   table.appendChild(trTop);
 
+  const rowThs = [];
   const cellEls = [];
   function renderTents() {
     for (let r = 0; r < st.N; r++) {
+      let rc = 0;
       for (let c = 0; c < st.N; c++) {
         const el = cellEls[r][c];
         if (st.treeSet.has(`${r},${c}`)) {
-          el.textContent = '🌲';
+          el.innerHTML = capySVG('tree', cellPx - 4);
           el.style.background = '#dcfce7';
         } else {
           const v = st.board[r][c];
-          el.innerHTML = v === 2 ? capySVG('yuzu', cellPx - 6) : v === 1 ? '×' : '';
+          if (v === 2) rc++;
+          el.innerHTML = v === 2 ? capySVG('yuzu', cellPx - 4) : v === 1 ? '×' : '';
           el.style.background = 'var(--cell-bg)';
         }
       }
+      rowThs[r].style.opacity = rc === st.rowCounts[r] ? '0.35' : '1';
+    }
+    for (let c = 0; c < st.N; c++) {
+      let cc = 0;
+      for (let r = 0; r < st.N; r++) if (st.board[r][c] === 2) cc++;
+      colThs[c].style.opacity = cc === st.colCounts[c] ? '0.35' : '1';
     }
   }
 
@@ -2224,9 +2800,7 @@ function initTents(ctrl, wrap, status, reset) {
     const placed = [];
     for (let r = 0; r < st.N; r++) {
       let rc = 0;
-      for (let c = 0; c < st.N; c++) {
-        if (st.board[r][c] === 2) { placed.push([r, c]); rc++; }
-      }
+      for (let c = 0; c < st.N; c++) if (st.board[r][c] === 2) { placed.push([r, c]); rc++; }
       if (rc !== st.rowCounts[r]) return;
     }
     for (let c = 0; c < st.N; c++) {
@@ -2255,6 +2829,7 @@ function initTents(ctrl, wrap, status, reset) {
     th.style.paddingRight = '6px';
     th.style.fontSize = '0.9rem';
     th.textContent = st.rowCounts[r];
+    rowThs.push(th);
     tr.appendChild(th);
 
     for (let c = 0; c < st.N; c++) {
@@ -2270,9 +2845,10 @@ function initTents(ctrl, wrap, status, reset) {
       if (!st.treeSet.has(`${r},${c}`)) {
         td.onpointerdown = e => {
           e.preventDefault();
+          st.history.push(st.board.map(row => [...row]));
           const now = Date.now();
           const key = `${r},${c}`;
-          const isDouble = (lastTapKey === key && now - lastTapTime < 340);
+          const isDouble = (lastTapKey === key && now - lastTapTime < 350);
           lastTapKey = key; lastTapTime = now;
 
           if (isDouble) {
@@ -2307,8 +2883,10 @@ function initTents(ctrl, wrap, status, reset) {
   status.textContent = lang === 'ja' ? 'タップ/なぞりで×・ダブルタップでカピバラ' : 'Tap/drag for X · Double-tap for Capy';
 }
 
-/* GAME 10: CAPY BRIDGES (HASHI) */
-function initHashi(ctrl, wrap, status, reset) {
+/* ==========================================================
+   GAME 10: CAPY BRIDGES (HASHI - Wooden Plank Bridges + Island Tap & Drag)
+========================================================== */
+function initHashi(ctrl, wrap, tools, status, reset) {
   if (reset || !gameState.hashi) {
     const N = gameState.hashiSize || 5;
     const islands = [{ id: 0, r: Math.floor(N/2), c: Math.floor(N/2), target: 0 }];
@@ -2337,8 +2915,7 @@ function initHashi(ctrl, wrap, status, reset) {
         if (occupied.has(`${nr},${nc}`)) continue;
         let blocked = false;
         for (let step = 1; step <= dist; step++) {
-          const mr = base.r + dr * step, mc = base.c + dc * step;
-          if (occupied.has(`${mr},${mc}`)) { blocked = true; break; }
+          if (occupied.has(`${base.r + dr * step},${base.c + dc * step}`)) { blocked = true; break; }
         }
         for (const isl of islands) {
           if (Math.abs(isl.r - nr) + Math.abs(isl.c - nc) === 1) { blocked = true; break; }
@@ -2363,16 +2940,17 @@ function initHashi(ctrl, wrap, status, reset) {
         const a = islands[i], b = islands[j];
         if (a.r === b.r) {
           const minC = Math.min(a.c, b.c), maxC = Math.max(a.c, b.c);
-          const midIsl = islands.some(k => k.r === a.r && k.c > minC && k.c < maxC);
-          if (!midIsl) pairs.push({ a: a.id, b: b.id, dir: 'h', r: a.r, c1: minC, c2: maxC, count: 0 });
+          if (!islands.some(k => k.r === a.r && k.c > minC && k.c < maxC)) {
+            pairs.push({ a: a.id, b: b.id, dir: 'h', r: a.r, c1: minC, c2: maxC, count: 0 });
+          }
         } else if (a.c === b.c) {
           const minR = Math.min(a.r, b.r), maxR = Math.max(a.r, b.r);
-          const midIsl = islands.some(k => k.c === a.c && k.r > minR && k.r < maxR);
-          if (!midIsl) pairs.push({ a: a.id, b: b.id, dir: 'v', c: a.c, r1: minR, r2: maxR, count: 0 });
+          if (!islands.some(k => k.c === a.c && k.r > minR && k.r < maxR)) {
+            pairs.push({ a: a.id, b: b.id, dir: 'v', c: a.c, r1: minR, r2: maxR, count: 0 });
+          }
         }
       }
     }
-
     gameState.hashi = { N, islands, pairs, selectedIsland: null };
   }
   const st = gameState.hashi;
@@ -2421,27 +2999,33 @@ function initHashi(ctrl, wrap, status, reset) {
       const x2 = pad + (p.dir === 'h' ? p.c2 : p.c) * step;
       const y2 = pad + (p.dir === 'h' ? p.r : p.r2) * step;
 
-      if (p.count === 1) {
-        const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
-        l.setAttribute('stroke', 'var(--primary)'); l.setAttribute('stroke-width', '5');
-        svg.appendChild(l);
-      } else if (p.count === 2) {
-        const off = 4;
-        [-off, off].forEach(d => {
-          const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-          l.setAttribute('x1', p.dir === 'v' ? x1 + d : x1);
-          l.setAttribute('y1', p.dir === 'h' ? y1 + d : y1);
-          l.setAttribute('x2', p.dir === 'v' ? x2 + d : x2);
-          l.setAttribute('y2', p.dir === 'h' ? y2 + d : y2);
-          l.setAttribute('stroke', 'var(--primary)'); l.setAttribute('stroke-width', '4');
-          svg.appendChild(l);
+      if (p.count >= 1) {
+        const offsets = p.count === 1 ? [0] : [-4.5, 4.5];
+        offsets.forEach(d => {
+          const bx1 = p.dir === 'v' ? x1 + d : x1;
+          const by1 = p.dir === 'h' ? y1 + d : y1;
+          const bx2 = p.dir === 'v' ? x2 + d : x2;
+          const by2 = p.dir === 'h' ? y2 + d : y2;
+
+          const outline = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          outline.setAttribute('x1', bx1); outline.setAttribute('y1', by1);
+          outline.setAttribute('x2', bx2); outline.setAttribute('y2', by2);
+          outline.setAttribute('stroke', '#3d2c2e'); outline.setAttribute('stroke-width', '7');
+          outline.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(outline);
+
+          const log = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          log.setAttribute('x1', bx1); log.setAttribute('y1', by1);
+          log.setAttribute('x2', bx2); log.setAttribute('y2', by2);
+          log.setAttribute('stroke', '#d97706'); log.setAttribute('stroke-width', '4');
+          log.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(log);
         });
       }
 
       const hit = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       hit.setAttribute('x1', x1); hit.setAttribute('y1', y1); hit.setAttribute('x2', x2); hit.setAttribute('y2', y2);
-      hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', '22');
+      hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', '24');
       hit.style.cursor = 'pointer';
       hit.onclick = () => togglePair(p);
       svg.appendChild(hit);
@@ -2455,9 +3039,9 @@ function initHashi(ctrl, wrap, status, reset) {
       const isSel = st.selectedIsland === isl.id;
 
       const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circ.setAttribute('cx', cx); circ.setAttribute('cy', cy); circ.setAttribute('r', '18');
-      circ.setAttribute('fill', done ? '#bbf7d0' : over ? '#fecaca' : 'var(--surface)');
-      circ.setAttribute('stroke', isSel ? 'var(--primary)' : done ? '#16a34a' : 'var(--text)');
+      circ.setAttribute('cx', cx); circ.setAttribute('cy', cy); circ.setAttribute('r', '19');
+      circ.setAttribute('fill', done ? '#bbf7d0' : over ? '#fecaca' : '#fef3c7');
+      circ.setAttribute('stroke', isSel ? 'var(--primary)' : done ? '#16a34a' : '#3d2c2e');
       circ.setAttribute('stroke-width', isSel ? '4' : '2.5');
       circ.style.cursor = 'pointer';
 
@@ -2497,18 +3081,13 @@ function initHashi(ctrl, wrap, status, reset) {
     }
     const adj = new Map(st.islands.map(i => [i.id, []]));
     st.pairs.forEach(p => {
-      if (p.count > 0) {
-        adj.get(p.a).push(p.b);
-        adj.get(p.b).push(p.a);
-      }
+      if (p.count > 0) { adj.get(p.a).push(p.b); adj.get(p.b).push(p.a); }
     });
     const vis = new Set([0]);
     const q = [0];
     while (q.length) {
       const cur = q.shift();
-      for (const nxt of adj.get(cur)) {
-        if (!vis.has(nxt)) { vis.add(nxt); q.push(nxt); }
-      }
+      for (const nxt of adj.get(cur)) if (!vis.has(nxt)) { vis.add(nxt); q.push(nxt); }
     }
     if (vis.size === st.islands.length) {
       showModal('clear', t('clearTitle'), `Time: ${document.getElementById('timerDisplay').textContent}`);
@@ -2520,8 +3099,11 @@ function initHashi(ctrl, wrap, status, reset) {
   status.textContent = lang === 'ja' ? '2つの島を順にタップ（または橋をタップ）で接続' : 'Tap two islands (or a bridge) to connect';
 }
 
-document.getElementById('headerCapyIcon').innerHTML = capySVG('yuzu', 32);
-document.getElementById('heroCapyArt').innerHTML = capySVG('onsen', 68);
+/* ==========================================================
+   6. BOOTSTRAP & SERVICE WORKER
+========================================================== */
+document.getElementById('headerCapyIcon').innerHTML = capySVG('yuzu', 34);
+document.getElementById('heroCapyArt').innerHTML = capySVG('onsen', 74);
 renderHomeGrid();
 
 if ('serviceWorker' in navigator) {
