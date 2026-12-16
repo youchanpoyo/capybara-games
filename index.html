@@ -1083,12 +1083,12 @@ const GAMES = [
     icon: SPRITES.dango,
     name: { ja: 'かぴどく', en: 'Capydoku' },
     sub: { ja: '領域カピバラ配置', en: 'Star Battle Logic' },
-    diffs: [
+        diffs: [
       { label: '5×5 (1匹)', size: 5, stars: 1 },
       { label: '6×6 (1匹)', size: 6, stars: 1 },
       { label: '7×7 (1匹)', size: 7, stars: 1 },
-      { label: '8×8 (2匹)', size: 8, stars: 2 },
-      { label: '9×9 (2匹)', size: 9, stars: 2 }
+      { label: '8×8 (1匹)', size: 8, stars: 1 },
+      { label: '9×9 (1匹)', size: 9, stars: 1 }
     ],
     modes: ['assist', 'hard', 'sudden'],
     rule: {
@@ -2201,7 +2201,7 @@ function generateCapydoku(N, stars) {
 
 function initCapydoku(stage, dock, diff, mode) {
   const N = diff.size;
-  const stars = diff.stars;
+  const stars = 1;
   const { sol, regions } = generateCapydoku(N, stars);
   let board = Array.from({length: N}, () => Array(N).fill(0));
   let history = [];
@@ -2256,8 +2256,8 @@ function initCapydoku(stage, dock, diff, mode) {
         }
       }
     }
-    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      if (board[r][c] === 1 && (rCnt[r] > stars || cCnt[c] > stars || regCnt[regions[r][c]] > stars)) {
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+      if (board[r][c] === 1 && (rCnt[r] > 1 || cCnt[c] > 1 || regCnt[regions[r][c]] > 1)) {
         bad[r][c] = true;
       }
     }
@@ -2285,7 +2285,7 @@ function initCapydoku(stage, dock, diff, mode) {
         }
       }
     }
-    document.getElementById('statusLeft').textContent = `カピ配置: ${placed} / ${N * stars}`;
+    document.getElementById('statusLeft').textContent = `カピ配置: ${placed} / ${N}`;
     undoBtn.disabled = history.length === 0 || gameEnded;
   }
 
@@ -2295,16 +2295,16 @@ function initCapydoku(stage, dock, diff, mode) {
       const nr = r + dr, nc = c + dc;
       if (nr >= 0 && nr < N && nc >= 0 && nc < N && board[nr][nc] === 0) board[nr][nc] = 2;
     }
-    if (board[r].filter(v => v === 1).length === stars) {
+    if (board[r].filter(v => v === 1).length === 1) {
       for (let j = 0; j < N; j++) if (board[r][j] === 0) board[r][j] = 2;
     }
-    if (board.map(row => row[c]).filter(v => v === 1).length === stars) {
+    if (board.map(row => row[c]).filter(v => v === 1).length === 1) {
       for (let i = 0; i < N; i++) if (board[i][c] === 0) board[i][c] = 2;
     }
     const reg = regions[r][c];
     let regStars = 0;
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (regions[i][j] === reg && board[i][j] === 1) regStars++;
-    if (regStars === stars) {
+    if (regStars === 1) {
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (regions[i][j] === reg && board[i][j] === 0) board[i][j] = 2;
     }
   }
@@ -2324,7 +2324,7 @@ function initCapydoku(stage, dock, diff, mode) {
       }
     }
     for (let i = 0; i < N; i++) {
-      if (rCnt[i] !== stars || cCnt[i] !== stars || regCnt[i] !== stars) return false;
+      if (rCnt[i] !== 1 || cCnt[i] !== 1 || regCnt[i] !== 1) return false;
     }
     onGameClear();
     return true;
